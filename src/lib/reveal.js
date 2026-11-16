@@ -159,12 +159,14 @@ function blocks(root, ctx) {
 function parallax(root) {
   [...root.querySelectorAll("[data-parallax]")].filter(isVisible).forEach((el) => {
     const amount = Number(el.getAttribute("data-parallax")) || 60;
+    gsap.set(el, { willChange: "transform" });
     gsap.fromTo(
       el,
       { y: amount, transition: "none" },
       {
         y: -amount,
         ease: "none",
+        force3D: true,
         scrollTrigger: {
           trigger: el.closest("section") ?? el,
           start: "top bottom",
@@ -209,6 +211,7 @@ function grows(root) {
         scaleX: 1,
         scaleY: 1,
         ease: "none",
+        force3D: true,
         scrollTrigger: {
           trigger,
           start: el.getAttribute("data-grow-start") ?? "top 75%",

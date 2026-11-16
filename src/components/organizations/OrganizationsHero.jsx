@@ -20,7 +20,7 @@ function HeroVisual() {
         </div>
       </div>
 
-      <div data-parallax="70" className="absolute -bottom-8 -right-4 hidden sm:block">
+      <div data-parallax="70" className="absolute -bottom-14 -right-10 hidden sm:block">
         <div className="glass flex animate-[float-y_8s_ease-in-out_infinite_reverse] items-center gap-3 rounded-2xl p-3.5 pr-5">
           <span className="grid h-9 w-9 place-items-center rounded-xl bg-primary text-white">
             <Icon name="lock" className="h-4 w-4" />

@@ -44,7 +44,7 @@ function HeroVisual() {
         </div>
       </div>
 
-      <div data-parallax="80" className="absolute -bottom-10 -left-6 hidden sm:block">
+      <div data-parallax="80" className="absolute -bottom-14 -left-10 hidden sm:block">
         <div className="glass flex animate-[float-y_8s_ease-in-out_infinite_reverse] items-center gap-3 rounded-2xl p-3.5 pr-5">
           <span className="grid h-9 w-9 place-items-center rounded-xl bg-primary text-white">
             <Icon name="shield" className="h-4 w-4" />

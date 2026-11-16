@@ -20,7 +20,7 @@ function HeroVisual() {
         </div>
       </div>
 
-      <div data-parallax="80" className="absolute -bottom-10 -right-4 hidden sm:block">
+      <div data-parallax="80" className="absolute -bottom-14 -right-10 hidden sm:block">
         <div className="glass w-52 animate-[float-y_8s_ease-in-out_infinite_reverse] rounded-2xl p-4">
           <div className="flex items-center justify-between">
             <span className="mono text-[0.6rem] uppercase tracking-[0.14em] text-muted">Portfolio</span>

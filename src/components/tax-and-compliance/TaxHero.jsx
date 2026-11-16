@@ -92,7 +92,7 @@ export default function TaxHero() {
             </div>
           </div>
 
-          <div data-parallax="64" className="absolute -bottom-10 right-2 hidden md:block lg:-right-4">
+          <div data-parallax="64" className="absolute -bottom-14 right-2 hidden md:block lg:-right-10">
             <div className="glass flex animate-[float-y_7s_ease-in-out_infinite_reverse] items-center gap-3 rounded-2xl px-4 py-3">
               <span className="grid h-9 w-9 place-items-center rounded-xl bg-secondary/15 text-secondary-dark">
                 <Icon name="calendar" className="h-4 w-4" />

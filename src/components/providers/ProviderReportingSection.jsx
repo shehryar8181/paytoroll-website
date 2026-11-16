@@ -44,7 +44,7 @@ function ReportingVisual() {
         </div>
       </div>
 
-      <div className="absolute inset-x-8 bottom-0 z-0 rounded-[1.25rem] border border-dashed border-line bg-white/60 p-4 pt-24 backdrop-blur md:inset-x-12">
+      <div className="absolute inset-x-8 bottom-0 z-0 rounded-[1.25rem] border border-dashed border-line bg-white/90 p-4 pt-24 md:inset-x-12">
         <p className="mono text-[0.6rem] uppercase tracking-[0.14em] text-secondary-dark">Organization level · separate</p>
         <div className="mt-2 flex flex-wrap gap-1.5">
           {ORG_STRUCTURES.map((item) => (

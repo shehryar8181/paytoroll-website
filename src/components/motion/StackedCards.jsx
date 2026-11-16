@@ -49,7 +49,7 @@ export default function StackedCards({ children, top = 7, step = 1.5, className 
             <div
               data-stack-shade
               aria-hidden
-              className="pointer-events-none absolute inset-0 rounded-[2rem] bg-night opacity-0"
+              className="pointer-events-none absolute inset-0 rounded-[2rem] bg-night opacity-0 will-change-[opacity]"
             />
           </div>
         </div>

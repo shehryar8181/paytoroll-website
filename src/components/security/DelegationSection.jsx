@@ -23,7 +23,7 @@ function DelegationFlow() {
     <div
       aria-hidden
       data-reveal="clip"
-      className="relative mt-14 overflow-hidden rounded-[1.75rem] border border-line bg-white/70 p-6 backdrop-blur md:p-8"
+      className="relative mt-14 overflow-hidden rounded-[1.75rem] border border-line bg-white/90 p-6 md:p-8"
     >
       <div className="bg-dots mask-radial absolute inset-0 opacity-50" />
       <div className="relative grid items-center gap-5 md:grid-cols-[1fr_auto_1fr]">

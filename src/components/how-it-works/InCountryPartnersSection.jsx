@@ -58,7 +58,7 @@ function PartnerDiagram() {
       {NODES.map((node, index) => (
         <div key={node.label} className={`absolute -translate-x-1/2 -translate-y-1/2 ${node.position}`}>
           <div
-            className={`flex animate-[float-y_7s_ease-in-out_infinite] flex-col items-center gap-2 rounded-2xl px-4 py-3 text-center backdrop-blur-xl ${
+            className={`flex animate-[float-y_7s_ease-in-out_infinite] flex-col items-center gap-2 rounded-2xl px-4 py-3 text-center ${
               node.optional
                 ? "border border-dashed border-[#b9a1f0]/50 bg-white/[0.04]"
                 : "border border-white/12 bg-white/[0.07]"

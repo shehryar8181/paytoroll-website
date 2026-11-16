@@ -45,7 +45,7 @@ function HeroVisual() {
         </div>
       </ProductFrame>
 
-      <div data-parallax="40" className="absolute -left-1 bottom-0 hidden sm:block">
+      <div data-parallax="40" className="absolute -bottom-12 -left-10 hidden sm:block">
         <div className="glass flex animate-[float-y_7s_ease-in-out_infinite] items-center gap-3 rounded-2xl px-4 py-3">
           <span className="grid h-9 w-9 place-items-center rounded-full bg-success text-white">
             <Icon name="check" className="h-4 w-4" strokeWidth={2.8} />

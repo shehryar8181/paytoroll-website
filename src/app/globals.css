@@ -348,10 +348,9 @@ html.lenis body {
   }
 
   .btn-secondary {
-    background: rgba(255, 255, 255, 0.7);
+    background: rgba(255, 255, 255, 0.92);
     color: var(--ink);
     border-color: var(--line);
-    backdrop-filter: blur(8px);
   }
 
   .btn-secondary::before {
@@ -498,10 +497,10 @@ html.lenis body {
     border-radius: 1.25rem;
   }
 
+  /* No backdrop-filter: these chips float and parallax, and re-blurring the backdrop every frame stalls scrolling. */
   .glass {
-    background: rgba(255, 255, 255, 0.86);
+    background: rgba(255, 255, 255, 0.96);
     border: 1px solid rgba(255, 255, 255, 0.7);
-    backdrop-filter: blur(12px);
     box-shadow: var(--shadow-md);
   }
 
@@ -579,6 +578,11 @@ html.lenis body {
 
   .marquee:hover .marquee-track {
     animation-play-state: paused;
+  }
+
+  [data-offscreen],
+  [data-offscreen] * {
+    animation-play-state: paused !important;
   }
 
   .nav-link {

@@ -43,7 +43,7 @@ function MegaMenu({ item, open, pathname }) {
       className="invisible absolute left-1/2 top-full -translate-x-1/2 pt-4 opacity-0 transition-all duration-300 ease-[var(--ease-out)] data-[open=true]:visible data-[open=true]:opacity-100"
     >
       <div
-        className={`grid translate-y-2 gap-2 rounded-[1.75rem] border border-line bg-white/95 p-2.5 shadow-[0_40px_80px_-24px_rgba(52,27,77,0.35)] backdrop-blur-xl transition-transform duration-500 ease-[var(--ease-out)] ${
+        className={`grid translate-y-2 gap-2 rounded-[1.75rem] border border-line bg-white/95 p-2.5 shadow-[0_40px_80px_-24px_rgba(52,27,77,0.35)] transition-transform duration-500 ease-[var(--ease-out)] ${
           open ? "translate-y-0" : ""
         } ${wide ? "w-[44rem] grid-cols-[1.6fr_1fr]" : "w-[36rem] grid-cols-[1.25fr_1fr]"}`}
       >
@@ -167,10 +167,10 @@ export default function Header() {
       className="fixed inset-x-0 top-0 z-[100] px-3 pt-3 md:px-0 transition-transform duration-500 ease-[var(--ease-out)] data-[hidden=true]:-translate-y-[130%] md:pt-4"
     >
       <div
-        className={`container-wide flex items-center justify-between gap-4 rounded-full border px-2.5 py-2 transition-all duration-500 ease-[var(--ease-out)] ${
+        className={`container-wide flex items-center justify-between gap-4 rounded-full border px-2.5 py-2 transition-[background-color,border-color,box-shadow] duration-500 ease-[var(--ease-out)] ${
           scrolled || open
-            ? "border-white bg-white/80 shadow-[0_20px_50px_-24px_rgba(52,27,77,0.35)] backdrop-blur-xl"
-            : "border-white/80 bg-white/55 backdrop-blur-md"
+            ? "border-white bg-white/95 shadow-[0_20px_50px_-24px_rgba(52,27,77,0.35)]"
+            : "border-white/80 bg-white/75"
         }`}
       >
         <Logo priority className="pl-3" />
@@ -291,7 +291,7 @@ export default function Header() {
         ref={mobileRef}
         data-open={open}
         data-lenis-prevent
-        className="invisible fixed inset-x-3 bottom-3 top-[5.5rem] overflow-y-auto rounded-[2rem] border border-white bg-white/95 p-6 shadow-[var(--shadow-lg)] opacity-0 backdrop-blur-xl transition-all duration-500 ease-[var(--ease-out)] data-[open=true]:visible data-[open=true]:opacity-100 lg:hidden"
+        className="invisible fixed inset-x-3 bottom-3 top-[5.5rem] overflow-y-auto rounded-[2rem] border border-white bg-white p-6 shadow-[var(--shadow-lg)] opacity-0 transition-all duration-500 ease-[var(--ease-out)] data-[open=true]:visible data-[open=true]:opacity-100 lg:hidden"
       >
         <div aria-hidden className="orb -right-20 -top-20 h-72 w-72 bg-primary/15" />
         <nav className="relative flex flex-col gap-1" aria-label="Mobile">

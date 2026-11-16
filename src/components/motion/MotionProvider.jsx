@@ -234,6 +234,16 @@ export default function MotionProvider() {
     const lenis = getLenis();
     let ctx;
 
+    const sleepers = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          entry.target.toggleAttribute("data-offscreen", !entry.isIntersecting);
+        });
+      },
+      { rootMargin: "15% 0px" },
+    );
+    document.querySelectorAll("#main section, footer").forEach((el) => sleepers.observe(el));
+
     if (!window.location.hash) {
       window.scrollTo(0, 0);
       lenis?.scrollTo(0, { immediate: true, force: true });
@@ -275,6 +285,7 @@ export default function MotionProvider() {
 
     return () => {
       cancelAnimationFrame(frame);
+      sleepers.disconnect();
       ctx?.revert();
     };
   }, [pathname]);
@@ -287,7 +298,7 @@ export default function MotionProvider() {
       >
         <div
           ref={progressRef}
-          className="h-full origin-left scale-x-0 bg-[image:var(--grad-brand)]"
+          className="h-full origin-left scale-x-0 bg-[image:var(--grad-brand)] will-change-transform"
         />
       </div>
 

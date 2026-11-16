@@ -99,10 +99,10 @@ export default function PortalTabs({ portals, visuals }) {
             key={index}
             role="tabpanel"
             aria-hidden={index !== active}
-            className={`transition-all duration-700 ease-[var(--ease-out)] ${
+            className={`transition-[opacity,translate,scale] duration-700 ease-[var(--ease-out)] ${
               index === active
-                ? "relative translate-y-0 scale-100 opacity-100 blur-0"
-                : "pointer-events-none absolute inset-x-0 top-0 translate-y-6 scale-95 opacity-0 blur-sm"
+                ? "relative translate-y-0 scale-100 opacity-100"
+                : "pointer-events-none absolute inset-x-0 top-0 translate-y-6 scale-95 opacity-0"
             }`}
           >
             {visual}

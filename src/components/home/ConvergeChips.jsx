@@ -41,17 +41,34 @@ export default function ConvergeChips() {
       const chips = root.querySelectorAll("[data-chip]");
       const lines = root.querySelectorAll("[data-link]");
       const hub = root.querySelector("[data-hub]");
+      const stage = root.querySelector("[data-stage]");
 
       const tl = gsap.timeline({
-        scrollTrigger: { trigger: root, start: "top 85%", end: "center 45%", scrub: 0.8 },
+        scrollTrigger: {
+          trigger: root,
+          start: "top 85%",
+          end: "center 45%",
+          scrub: 0.8,
+          invalidateOnRefresh: true,
+        },
       });
 
+      // Chips sit at their ring position; scatter them with transforms only so scrubbing never triggers layout.
       chips.forEach((chip, index) => {
         const [x, y, rotate] = SCATTER[index];
+        const ring = ringPosition(index);
         tl.fromTo(
           chip,
-          { left: `${50 + x}%`, top: `${50 + y}%`, rotate, opacity: 0.45, filter: "grayscale(1)" },
-          { left: chip.dataset.x, top: chip.dataset.y, rotate: 0, opacity: 1, filter: "grayscale(0)", ease: "power2.inOut" },
+          {
+            xPercent: -50,
+            yPercent: -50,
+            x: () => ((x - ring.x) / 100) * stage.offsetWidth,
+            y: () => ((y - ring.y) / 100) * stage.offsetHeight,
+            rotate,
+            opacity: 0.45,
+            force3D: true,
+          },
+          { xPercent: -50, yPercent: -50, x: 0, y: 0, rotate: 0, opacity: 1, ease: "power2.inOut" },
           0,
         );
       });
@@ -81,7 +98,7 @@ export default function ConvergeChips() {
         ))}
       </div>
 
-      <div className="relative hidden h-[34rem] md:block">
+      <div data-stage className="relative hidden h-[34rem] md:block">
         <div aria-hidden data-mess className="absolute inset-0">
           {["Spreadsheet_v7_final.xlsx", "Disconnected system", "Who approves this?", "Email thread (14)"].map(
             (label, index) => (
@@ -143,9 +160,7 @@ export default function ConvergeChips() {
             <span
               key={label}
               data-chip
-              data-x={`${50 + x}%`}
-              data-y={`${50 + y}%`}
-              className="glass absolute inline-flex -translate-x-1/2 -translate-y-1/2 items-center gap-2 whitespace-nowrap rounded-full px-4 py-2.5 text-sm font-bold text-ink"
+              className="glass absolute will-change-transform inline-flex -translate-x-1/2 -translate-y-1/2 items-center gap-2 whitespace-nowrap rounded-full px-4 py-2.5 text-sm font-bold text-ink"
               style={{ left: `${50 + x}%`, top: `${50 + y}%` }}
             >
               <span className="grid h-7 w-7 place-items-center rounded-full bg-primary/10 text-primary">

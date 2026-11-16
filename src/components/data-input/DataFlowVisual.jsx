@@ -34,9 +34,11 @@ export default function DataFlowVisual() {
               {SOURCES.map((source, index) => (
                 <span key={source.label} className="absolute left-0 right-0 h-px bg-line" style={{ top: `${18 + index * 32}%` }}>
                   <span
-                    className={`absolute top-1/2 h-1.5 w-1.5 -translate-y-1/2 rounded-full ${source.dot}`}
-                    style={{ animation: `marquee-dot 2.4s ${index * 0.5}s linear infinite`, left: 0 }}
-                  />
+                    className="absolute inset-0"
+                    style={{ animation: `marquee-dot 2.4s ${index * 0.5}s linear infinite` }}
+                  >
+                    <span className={`absolute left-0 top-1/2 h-1.5 w-1.5 -translate-y-1/2 rounded-full ${source.dot}`} />
+                  </span>
                 </span>
               ))}
             </div>
@@ -59,7 +61,7 @@ export default function DataFlowVisual() {
               </div>
             </div>
           </div>
-          <style>{`@keyframes marquee-dot{0%{left:0;opacity:0}15%{opacity:1}85%{opacity:1}100%{left:100%;opacity:0}}`}</style>
+          <style>{`@keyframes marquee-dot{0%{transform:translateX(0);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateX(100%);opacity:0}}`}</style>
         </ProductFrame>
       </div>
 
