@@ -72,7 +72,7 @@ export default function VisibilitySection() {
           <div className="grid gap-3 sm:grid-cols-2">
             {VISIBILITY_ITEMS.map((item, index) => (
               <article key={item.title} className="surface group p-6">
-                <span className="grid h-11 w-11 place-items-center rounded-xl bg-white/[0.08] text-[#6fe3dd] transition-all duration-500 ease-[var(--ease-spring)] group-hover:-rotate-6 group-hover:scale-110 group-hover:bg-primary group-hover:text-white">
+                <span className="grid h-11 w-11 place-items-center rounded-xl bg-white/[0.08] text-[#c45bc2] transition-all duration-500 ease-[var(--ease-spring)] group-hover:-rotate-6 group-hover:scale-110 group-hover:bg-primary group-hover:text-white">
                   <Icon name={ITEM_ICONS[index]} className="h-5 w-5" />
                 </span>
                 <h3 className="mt-5 text-lg font-extrabold text-ink">{item.title}</h3>

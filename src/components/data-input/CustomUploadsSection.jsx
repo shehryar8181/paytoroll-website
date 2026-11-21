@@ -24,7 +24,7 @@ export default function CustomUploadsSection() {
       <div className="mt-14 grid gap-4 md:grid-cols-2">
         <article className="surface p-7 md:p-8">
           <div className="flex items-center gap-4">
-            <span className="grid h-11 w-11 place-items-center rounded-2xl bg-secondary/15 text-[#6fe3dd]">
+            <span className="grid h-11 w-11 place-items-center rounded-2xl bg-secondary/15 text-[#c45bc2]">
               <Icon name="building" className="h-5 w-5" />
             </span>
             <h3 className="text-xl font-extrabold text-ink">Templates by area</h3>
@@ -38,7 +38,7 @@ export default function CustomUploadsSection() {
         </article>
         <article className="surface p-7 md:p-8">
           <div className="flex items-center gap-4">
-            <span className="grid h-11 w-11 place-items-center rounded-2xl bg-primary/20 text-[#ef8bed]">
+            <span className="grid h-11 w-11 place-items-center rounded-2xl bg-primary/20 text-[#c45bc2]">
               <Icon name="file" className="h-5 w-5" />
             </span>
             <h3 className="text-xl font-extrabold text-ink">Templates by data type</h3>

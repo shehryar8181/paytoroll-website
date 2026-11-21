@@ -6,7 +6,7 @@ import { ESS_ITEMS } from "@/content/home";
 
 export default function EmployeeExperienceSection() {
   return (
-    <Section tone="tint" wide>
+    <Section tone="tint" wide className="mt-15 py-15 md:!mt-[6vw] md:py-[6vw]">
       <div className="grid items-center gap-16 lg:grid-cols-[1fr_1fr]">
         <div>
           <p className="eyebrow eyebrow-primary">Employee experience</p>

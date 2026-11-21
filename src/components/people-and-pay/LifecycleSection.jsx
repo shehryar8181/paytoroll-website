@@ -91,7 +91,7 @@ export default function LifecycleSection() {
                 <defs>
                   <linearGradient id="draft-grad" x1="0" y1="0" x2="1" y2="1">
                     <stop offset="0%" stopColor="#a31aa1" />
-                    <stop offset="100%" stopColor="#6d3fd0" />
+                    <stop offset="100%" stopColor="#7e1480" />
                   </linearGradient>
                 </defs>
               </svg>

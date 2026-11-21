@@ -2,30 +2,34 @@
 
 :root {
   --primary: #a31aa1;
-  --primary-dark: #821482;
-  --primary-soft: #f6e8f6;
+  --primary-dark: #7e1480;
+  --primary-soft: #f6e9f2;
   --secondary: #1ec0b9;
-  --secondary-dark: #169992;
-  --secondary-soft: #e3f7f6;
-  --violet: #6d3fd0;
-  --ink: #341b4d;
-  --muted: #5c4670;
-  --page: #f7f5fa;
+  --secondary-dark: #0e8a84;
+  --secondary-soft: #e2f3f0;
+  --violet: #6a3c8f;
+  /* Near-black is off-brand; darks keep a magenta/violet cast from the primary. */
+  --ink: #1f1624;
+  --muted: #6c6670;
+  --page: #f4f2ee;
+  --paper-2: #ebe7e1;
   --surface: #ffffff;
-  --line: #e7e0eb;
-  --night: #160a22;
-  --night-2: #21102f;
-  --success: #10b981;
-  --warning: #f59e0b;
-  --error: #ef4444;
+  --line: #e2ddd6;
+  --night: #271821;
+  --night-2: #342430;
+  --success: #12a77a;
+  --warning: #e0952a;
+  --error: #e0524f;
 
-  --grad-brand: linear-gradient(100deg, #a31aa1 0%, #6d3fd0 52%, #1ec0b9 100%);
+  --grad-brand: linear-gradient(100deg, #a31aa1 0%, #c0399f 45%, #1ec0b9 100%);
+  --grad-deep: radial-gradient(120% 140% at 0% 0%, #b12bab 0%, #6e176f 38%, #3a1238 70%, #24101f 100%);
   --grad-warm: linear-gradient(135deg, #a31aa1 0%, #d03f9e 100%);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --shadow-sm: 0 1px 2px rgba(52, 27, 77, 0.06), 0 2px 8px rgba(52, 27, 77, 0.04);
-  --shadow-md: 0 2px 4px rgba(52, 27, 77, 0.04), 0 12px 32px -8px rgba(52, 27, 77, 0.12);
-  --shadow-lg: 0 4px 8px rgba(52, 27, 77, 0.04), 0 32px 64px -16px rgba(52, 27, 77, 0.22);
+  --shadow-xs: 0 1px 2px rgba(36, 20, 34, 0.05);
+  --shadow-sm: 0 1px 2px rgba(36, 20, 34, 0.04), 0 4px 12px -4px rgba(36, 20, 34, 0.06);
+  --shadow-md: 0 1px 3px rgba(36, 20, 34, 0.04), 0 18px 40px -16px rgba(36, 20, 34, 0.16);
+  --shadow-lg: 0 2px 6px rgba(36, 20, 34, 0.04), 0 40px 80px -28px rgba(36, 20, 34, 0.26);
   --header-h: 5.25rem;
 }
 
@@ -37,6 +41,9 @@
   --color-secondary-dark: var(--secondary-dark);
   --color-secondary-soft: var(--secondary-soft);
   --color-violet: var(--violet);
+  --color-grad-deep: var(--grad-deep);
+  --color-grad-warm: var(--grad-warm);
+
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-page: var(--page);
@@ -47,8 +54,16 @@
   --color-success: var(--success);
   --color-warning: var(--warning);
   --color-error: var(--error);
-  --font-sans: var(--font-nunito);
+  --color-paper-2: var(--paper-2);
+  --font-sans: var(--font-geist);
   --font-mono: var(--font-mono-stack);
+  --font-serif: var(--font-instrument);
+
+  /* Geist reads heavier than the old rounded face; keep the scale editorial. */
+  --font-weight-semibold: 550;
+  --font-weight-bold: 600;
+  --font-weight-extrabold: 600;
+  --font-weight-black: 650;
 }
 
 @layer base {
@@ -60,25 +75,38 @@
     scroll-padding-top: calc(var(--header-h) + 1rem);
   }
 
-  /* Above 768px everything sized in rem scales with the viewport width. */
+  /* Grid items default to min-width: auto, which lets wide product mock-ups
+     stretch single-column grids past the viewport on phones. */
+  :where(.grid) > * {
+    min-width: 0;
+  }
+
+  /* From 768px up 1rem is a pure vw unit, so every rem-based margin, padding,
+     gap, font size and width scales with the viewport. */
   @media (min-width: 48rem) {
     html {
-      font-size: max(14px, 1.5vw);
+      font-size: 1.5vw;
     }
   }
 
   @media (min-width: 64rem) {
     html {
-      font-size: max(14px, 1.08vw);
+      font-size: 1.08vw;
     }
+  }
+
+  body ::-webkit-scrollbar {
+    display: none;
   }
 
   body {
     margin: 0;
     background: var(--page);
     color: var(--ink);
-    font-family: var(--font-nunito), "Nunito", sans-serif;
+    font-family: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
     line-height: 1.6;
+    letter-spacing: -0.006em;
+    font-feature-settings: "ss01", "cv11";
     overflow-x: clip;
   }
 
@@ -144,7 +172,7 @@ html.lenis body {
   @media (min-width: 64rem) {
     .container-site,
     .container-wide {
-      width: 88%;
+      width: 90%;
     }
   }
 
@@ -153,18 +181,14 @@ html.lenis body {
   .eyebrow {
     display: inline-flex;
     align-items: center;
-    gap: 0.55rem;
-    padding: 0.38rem 0.85rem 0.38rem 0.65rem;
-    border: 1px solid color-mix(in srgb, var(--secondary) 28%, transparent);
-    border-radius: 999px;
-    background: color-mix(in srgb, var(--secondary) 8%, white);
+    gap: 0.6rem;
     font-family: var(--font-mono-stack);
-    font-size: 0.68rem;
-    font-weight: 600;
-    letter-spacing: 0.12em;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
     line-height: 1.2;
     text-transform: uppercase;
-    color: var(--secondary-dark);
+    color: var(--ink);
   }
 
   .eyebrow::before {
@@ -173,53 +197,60 @@ html.lenis body {
     height: 0.45rem;
     flex-shrink: 0;
     border-radius: 999px;
-    background: var(--secondary);
-    animation: pulse-dot 2.4s ease-in-out infinite;
+    background: var(--primary);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 14%, transparent);
   }
 
   .eyebrow-primary {
-    border-color: color-mix(in srgb, var(--primary) 26%, transparent);
-    background: color-mix(in srgb, var(--primary) 6%, white);
-    color: var(--primary);
-  }
-
-  .eyebrow-primary::before {
-    background: var(--primary);
+    color: var(--ink);
   }
 
   .section-title {
     margin: 0;
-    font-size: 1.85rem;
-    font-weight: 700;
-    line-height: 1.1;
-    letter-spacing: -0.03em;
+    font-size: 2.1rem;
+    font-weight: 500;
+    line-height: 1.04;
+    letter-spacing: -0.045em;
     color: var(--ink);
   }
 
   .display-title {
     margin: 0;
-    font-size: 2.5rem;
-    font-weight: 800;
-    line-height: 1.02;
-    letter-spacing: -0.04em;
+    font-size: 3rem;
+    font-weight: 500;
+    line-height: 0.96;
+    letter-spacing: -0.055em;
     color: var(--ink);
+  }
+
+  /* Second phrase of a title: editorial serif italic in a quieter tone. */
+  .title-accent {
+    font-family: var(--font-instrument), Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    color: color-mix(in srgb, var(--ink) 52%, var(--page));
+  }
+
+  .title-accent-brand {
+    color: var(--primary);
   }
 
   .section-lead {
     margin: 1.1rem 0 0;
-    max-width: 42rem;
+    max-width: 40rem;
     font-size: 1.05rem;
-    line-height: 1.65;
+    line-height: 1.6;
     color: var(--muted);
   }
 
   @media (min-width: 48rem) {
     .section-title {
-      font-size: 4.4vw;
+      font-size: 5vw;
     }
 
     .display-title {
-      font-size: 7vw;
+      font-size: 8vw;
     }
 
     .section-lead {
@@ -229,15 +260,15 @@ html.lenis body {
 
   @media (min-width: 64rem) {
     .section-title {
-      font-size: 2.9vw;
+      font-size: 3vw;
     }
 
     .display-title {
-      font-size: 4.9vw;
+      font-size: 5.8vw;
     }
 
     .section-lead {
-      font-size: 1.15vw;
+      font-size: 1.12vw;
     }
   }
 
@@ -247,6 +278,10 @@ html.lenis body {
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
+  }
+
+  .bg-grad-deep {
+    background: var(--grad-deep);
   }
 
   .mono {
@@ -263,13 +298,14 @@ html.lenis body {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.6rem;
+    gap: 0.75rem;
     min-height: 3rem;
-    padding: 0.75rem 1.4rem;
+    padding: 0.7rem 0.6rem 0.7rem 1.35rem;
     border-radius: 999px;
     border: 1px solid transparent;
-    font-size: 0.95rem;
-    font-weight: 800;
+    font-size: 0.92rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
     line-height: 1.2;
     white-space: nowrap;
     cursor: pointer;
@@ -278,6 +314,14 @@ html.lenis body {
       border-color 400ms var(--ease-out),
       box-shadow 400ms var(--ease-out),
       background 400ms var(--ease-out);
+  }
+
+  @media (max-width: 30rem) {
+    .btn {
+      max-width: 100%;
+      white-space: normal;
+      text-align: left;
+    }
   }
 
   .btn::before {
@@ -301,13 +345,16 @@ html.lenis body {
     position: relative;
     display: inline-grid;
     place-items: center;
-    width: 1.55rem;
-    height: 1.55rem;
-    margin-right: -0.55rem;
+    width: 2rem;
+    height: 2rem;
+    flex-shrink: 0;
     overflow: hidden;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.18);
-    transition: background 400ms var(--ease-out);
+    background: #fff;
+    color: var(--ink);
+    transition:
+      background 400ms var(--ease-out),
+      color 400ms var(--ease-out);
   }
 
   .btn-arrow svg {
@@ -332,9 +379,7 @@ html.lenis body {
   .btn-primary {
     background: var(--primary);
     color: #fff;
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.25),
-      0 10px 28px -10px color-mix(in srgb, var(--primary) 80%, transparent);
+    box-shadow: 0 14px 30px -16px color-mix(in srgb, var(--primary) 90%, transparent);
   }
 
   .btn-primary::before {
@@ -342,15 +387,13 @@ html.lenis body {
   }
 
   .btn-primary:hover {
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.2),
-      0 16px 36px -12px color-mix(in srgb, var(--ink) 80%, transparent);
+    box-shadow: 0 18px 36px -18px color-mix(in srgb, var(--ink) 90%, transparent);
   }
 
   .btn-secondary {
-    background: rgba(255, 255, 255, 0.92);
+    background: transparent;
     color: var(--ink);
-    border-color: var(--line);
+    border-color: color-mix(in srgb, var(--ink) 18%, transparent);
   }
 
   .btn-secondary::before {
@@ -363,11 +406,13 @@ html.lenis body {
   }
 
   .btn-secondary .btn-arrow {
-    background: color-mix(in srgb, var(--ink) 8%, transparent);
+    background: var(--ink);
+    color: #fff;
   }
 
   .btn-secondary:hover .btn-arrow {
-    background: rgba(255, 255, 255, 0.18);
+    background: #fff;
+    color: var(--ink);
   }
 
   .btn-inverse {
@@ -376,15 +421,26 @@ html.lenis body {
   }
 
   .btn-inverse::before {
-    background: var(--secondary);
+    background: var(--primary);
+  }
+
+  .btn-inverse:hover {
+    color: #fff;
   }
 
   .btn-inverse .btn-arrow {
-    background: color-mix(in srgb, var(--ink) 8%, transparent);
+    background: var(--ink);
+    color: #fff;
+  }
+
+  .btn-inverse:hover .btn-arrow {
+    background: #fff;
+    color: var(--primary);
   }
 
   .btn-ghost {
     min-height: auto;
+    gap: 0.6rem;
     padding: 0.2rem 0;
     overflow: visible;
     border-radius: 0;
@@ -415,8 +471,10 @@ html.lenis body {
   }
 
   .btn-ghost .btn-arrow {
-    margin-right: 0;
+    width: 1.6rem;
+    height: 1.6rem;
     background: color-mix(in srgb, var(--primary) 12%, transparent);
+    color: var(--primary);
   }
 
   .btn-ghost:hover .btn-arrow {
@@ -433,7 +491,7 @@ html.lenis body {
     isolation: isolate;
     background: var(--surface);
     border: 1px solid var(--line);
-    border-radius: 1.35rem;
+    border-radius: 1.5rem;
     transition:
       transform 600ms var(--ease-out),
       box-shadow 600ms var(--ease-out),
@@ -449,10 +507,9 @@ html.lenis body {
     pointer-events: none;
     opacity: 0;
     background: radial-gradient(
-      26rem circle at var(--mx) var(--my),
-      color-mix(in srgb, var(--primary) 9%, transparent),
-      color-mix(in srgb, var(--secondary) 5%, transparent) 40%,
-      transparent 70%
+      24rem circle at var(--mx) var(--my),
+      color-mix(in srgb, var(--primary) 6%, transparent),
+      transparent 65%
     );
     transition: opacity 500ms var(--ease-out);
   }
@@ -466,10 +523,9 @@ html.lenis body {
     pointer-events: none;
     opacity: 0;
     background: radial-gradient(
-      16rem circle at var(--mx) var(--my),
-      var(--primary),
-      color-mix(in srgb, var(--secondary) 70%, transparent) 45%,
-      transparent 75%
+      14rem circle at var(--mx) var(--my),
+      color-mix(in srgb, var(--primary) 70%, transparent),
+      transparent 70%
     );
     -webkit-mask:
       linear-gradient(#000 0 0) content-box,
@@ -486,7 +542,7 @@ html.lenis body {
 
   article.surface:hover,
   .surface[data-lift]:hover {
-    transform: translateY(-4px);
+    transform: translateY(-6px);
     box-shadow: var(--shadow-md);
   }
 
@@ -494,7 +550,7 @@ html.lenis body {
     position: relative;
     background: var(--page);
     border: 1px solid var(--line);
-    border-radius: 1.25rem;
+    border-radius: 1.5rem;
   }
 
   /* No backdrop-filter: these chips float and parallax, and re-blurring the backdrop every frame stalls scrolling. */
@@ -508,10 +564,10 @@ html.lenis body {
     position: relative;
     overflow: hidden;
     border: 1px solid var(--line);
-    border-radius: 1.25rem;
+    border-radius: 1.5rem;
     background: #fff;
     box-shadow:
-      0 1px 0 rgba(255, 255, 255, 0.8) inset,
+      0 0 0 6px color-mix(in srgb, #fff 55%, transparent),
       var(--shadow-lg);
   }
 
@@ -520,7 +576,7 @@ html.lenis body {
     align-items: center;
     gap: 0.5rem;
     border-top: 1px dashed var(--line);
-    background: #fbf9fc;
+    background: #faf8f5;
     padding: 0.65rem 1rem;
     font-family: var(--font-mono-stack);
     font-size: 0.66rem;
@@ -532,9 +588,9 @@ html.lenis body {
 
   .bg-grid {
     background-image:
-      linear-gradient(to right, color-mix(in srgb, var(--ink) 6%, transparent) 1px, transparent 1px),
-      linear-gradient(to bottom, color-mix(in srgb, var(--ink) 6%, transparent) 1px, transparent 1px);
-    background-size: 3.5rem 3.5rem;
+      linear-gradient(to right, color-mix(in srgb, var(--ink) 4.5%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in srgb, var(--ink) 4.5%, transparent) 1px, transparent 1px);
+    background-size: 4rem 4rem;
   }
 
   .bg-dots {
@@ -576,10 +632,6 @@ html.lenis body {
     animation: marquee var(--marquee-duration, 40s) linear infinite;
   }
 
-  .marquee:hover .marquee-track {
-    animation-play-state: paused;
-  }
-
   [data-offscreen],
   [data-offscreen] * {
     animation-play-state: paused !important;
@@ -587,8 +639,8 @@ html.lenis body {
 
   .nav-link {
     position: relative;
-    font-size: 0.9rem;
-    font-weight: 700;
+    font-size: 0.88rem;
+    font-weight: 500;
     color: var(--muted);
     transition: color 300ms var(--ease-out);
   }
@@ -599,12 +651,40 @@ html.lenis body {
   }
 
   .placeholder-stripes {
-    background-color: #f3eef6;
-    background-image: repeating-linear-gradient(
-      135deg,
-      color-mix(in srgb, var(--primary) 5%, transparent) 0 1px,
-      transparent 1px 14px
-    );
+    background-color: var(--paper-2);
+  }
+
+  /* Fine film grain for large art panels. */
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.07;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ---------- Sliders ---------- */
+
+  .slider-progress {
+    position: relative;
+    height: 2px;
+    overflow: hidden;
+    border-radius: 2px;
+    background: var(--line);
+  }
+
+  .slider-progress > span {
+    position: absolute;
+    inset: 0;
+    transform-origin: left;
+    background: var(--ink);
+    transition: transform 600ms var(--ease-out);
+  }
+
+  .theme-dark .slider-progress > span {
+    background: #fff;
   }
 }
 
@@ -612,11 +692,18 @@ html.lenis body {
 
 .theme-dark {
   position: relative;
-  background: var(--night);
+  background:
+    radial-gradient(90% 70% at 12% -10%, color-mix(in srgb, var(--primary) 28%, transparent), transparent 55%),
+    radial-gradient(80% 60% at 100% 110%, color-mix(in srgb, var(--secondary) 16%, transparent), transparent 50%),
+    var(--night);
   color: #fff;
   --line: rgba(255, 255, 255, 0.1);
-  --surface: rgba(255, 255, 255, 0.04);
-  --page: rgba(255, 255, 255, 0.03);
+  --surface: rgba(255, 255, 255, 0.045);
+  --page: rgba(255, 255, 255, 0.04);
+}
+
+.theme-dark .surface {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
 }
 
 .sheet {
@@ -624,8 +711,12 @@ html.lenis body {
   border-radius: 1.75rem;
 }
 
+.sheet.bg-white {
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--line) 70%, transparent);
+}
+
 .sheet + .sheet {
-  margin-top: 0.5rem;
+  margin-top: 0;
 }
 
 /* Containers inside inset sheets keep the same content edges as full-bleed sections. */
@@ -636,11 +727,11 @@ html.lenis body {
 @media (min-width: 48rem) {
   .sheet {
     margin-inline: 1vw;
-    border-radius: 2.6vw;
+    border-radius: 2.2vw;
   }
 
   .sheet + .sheet {
-    margin-top: 1vw;
+    margin-top: 0;
   }
 
   .sheet :is(.container-site, .container-wide) {
@@ -650,7 +741,7 @@ html.lenis body {
 
 @media (min-width: 64rem) {
   .sheet :is(.container-site, .container-wide) {
-    width: calc((100% + 2vw) * 0.88);
+    width: calc((100% + 2vw) * 0.9);
   }
 }
 
@@ -660,16 +751,28 @@ html.lenis body {
   color: #fff;
 }
 
+.theme-dark .title-accent {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.theme-dark .title-accent-brand {
+  color: #e07ade;
+}
+
 .theme-dark .section-lead,
 .theme-dark .text-muted {
-  color: rgba(255, 255, 255, 0.66);
+  color: rgba(255, 255, 255, 0.62);
 }
 
 .theme-dark :is(.shot-frame, .theme-light) {
-  --line: #e7e0eb;
+  --line: #e2ddd6;
   --surface: #ffffff;
-  --page: #f7f5fa;
+  --page: #f4f2ee;
   color: var(--ink);
+}
+
+.theme-dark :is(.shot-frame, .theme-light) .title-accent {
+  color: color-mix(in srgb, var(--ink) 52%, var(--page));
 }
 
 .theme-dark :is(.shot-frame, .theme-light) [class*="text-ink"] {
@@ -681,24 +784,26 @@ html.lenis body {
 }
 
 .theme-dark .eyebrow {
-  border-color: rgba(30, 192, 185, 0.35);
-  background: rgba(30, 192, 185, 0.1);
-  color: #6fe3dd;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.theme-dark .eyebrow::before {
+  background: #e07ade;
+  box-shadow: 0 0 0 4px rgba(224, 122, 222, 0.18);
 }
 
 .theme-dark .surface::before {
   background: radial-gradient(
-    26rem circle at var(--mx) var(--my),
-    rgba(163, 26, 161, 0.2),
-    rgba(30, 192, 185, 0.08) 40%,
-    transparent 70%
+    24rem circle at var(--mx) var(--my),
+    rgba(163, 26, 161, 0.14),
+    transparent 65%
   );
 }
 
 .theme-dark .bg-grid {
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
 }
 
 .theme-dark .btn-ghost {
@@ -720,22 +825,60 @@ html.lenis body {
 }
 
 .footer-wordmark {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 95%);
+  background-image: linear-gradient(100deg, var(--ink) 0%, var(--ink) 50%, var(--primary) 75%, var(--secondary) 100%);
+  background-size: 220% 100%;
+  background-position: 0% 50%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  transition: background 600ms var(--ease-out);
+  transition: background-position 1400ms var(--ease-out);
 }
 
 footer:hover .footer-wordmark {
-  background-image: linear-gradient(100deg, rgba(163, 26, 161, 0.75), rgba(109, 63, 208, 0.6) 50%, rgba(30, 192, 185, 0.6));
+  background-position: 100% 50%;
 }
 
 /* ---------- Motion helpers ---------- */
 
-/* Hero content is hidden until GSAP takes over; the failsafe reveals it if JS never runs. */
-.motion-ok:not(.motion-ready) [data-hero-item] {
+/* CSS hero entrance — avoids GSAP mutating SSR markup before hydration. */
+.motion-ok [data-hero-item] {
   opacity: 0;
+  transform: translate3d(0, 1.25rem, 0);
+  animation: hero-rise 1s var(--ease-out) forwards;
+  animation-delay: calc(0.08s * var(--i, 0) + 0.12s);
+}
+
+.motion-ok [data-hero] [data-line] {
+  display: inline-block;
+  opacity: 0;
+  transform: translate3d(0, 110%, 0) rotate(1.5deg);
+  animation: hero-line 1.15s var(--ease-out) forwards;
+  animation-delay: calc(0.12s * var(--i, 1) + 0.18s);
+}
+
+.motion-ok [data-hero] .split-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+@keyframes hero-rise {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hero-line {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Failsafe if motion-ready never lands. */
+.motion-ok:not(.motion-ready) [data-hero-item] {
   animation: reveal-failsafe 0.6s 3s forwards;
 }
 

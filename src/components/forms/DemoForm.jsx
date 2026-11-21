@@ -394,8 +394,8 @@ function ProgressPanel({ values, done }) {
               />
               <defs>
                 <linearGradient id="demo-progress" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-                  <stop stopColor="#ef8bed" />
-                  <stop offset="1" stopColor="#6fe3dd" />
+                  <stop stopColor="#c45bc2" />
+                  <stop offset="1" stopColor="#c45bc2" />
                 </linearGradient>
               </defs>
             </svg>

@@ -104,3 +104,48 @@ export const PLATFORM_FACTS = [
 export const CYCLE_FACTS = [
   "Assigned ownership, checks and approvals across payroll operations.",
 ];
+
+export const PAYROLL_MODULES = [
+  {
+    href: "/payroll-cycle",
+    title: "Payroll Cycle",
+    icon: "clock",
+    body: "A ten-stage payroll cycle that organizes data preparation, calculations, reviews, approvals, payments, documents and statutory filing.",
+  },
+  {
+    href: "/pay-groups",
+    title: "Pay Groups",
+    icon: "users",
+    body: "Organize who gets paid together, who owns each payroll stage, calendars, data checks and local partners — configured per payroll population.",
+  },
+  {
+    href: "/data-input",
+    title: "Data Input",
+    icon: "upload",
+    body: "Bring payroll data in through integrations, custom Excel uploads or manual entry — with staging and review before commit.",
+  },
+  {
+    href: "/people-and-pay",
+    title: "People & Pay",
+    icon: "user",
+    body: "Employee records, employment information, pay elements, compensation rates and period inputs in one connected organization workspace.",
+  },
+  {
+    href: "/tax-and-compliance",
+    title: "Tax & Compliance",
+    icon: "file",
+    body: "Configure jurisdiction-specific tax regimes, certificates, filings and local rules that feed the payroll cycle.",
+  },
+  {
+    href: "/workflows",
+    title: "Workflows",
+    icon: "flow",
+    body: "Route reviews and approvals with configurable conditions, assignments and visibility across payroll stages.",
+  },
+  {
+    href: "/finance-and-reporting",
+    title: "Finance & Reporting",
+    icon: "chart",
+    body: "Journals, payslips, KPIs and operational reports produced from the same payroll results and accounting structures.",
+  },
+];

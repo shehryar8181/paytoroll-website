@@ -70,7 +70,7 @@ function HeroVisual() {
 
         <div className="mt-3 flex items-center justify-between gap-3 rounded-xl bg-ink px-3.5 py-2.5 text-white">
           <span className="flex items-center gap-2 text-xs font-bold">
-            <Icon name="clock" className="h-3.5 w-3.5 text-[#6fe3dd]" />
+            <Icon name="clock" className="h-3.5 w-3.5 text-[#c45bc2]" />
             Audit log
           </span>
           <span className="mono text-[0.6rem] text-white/60">before → after recorded</span>

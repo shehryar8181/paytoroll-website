@@ -17,7 +17,7 @@ const REGIME_PARTS = [
 
 export default function TaxConfigSection() {
   return (
-    <Section tone="dark" wide>
+    <Section tone="dark" wide className="mt-15 py-15 md:!mt-[6vw] md:py-[6vw]">
       <div className="grid items-center gap-14 lg:grid-cols-[1fr_1fr] lg:gap-20">
         <div>
           <p className="eyebrow">Tax configuration</p>
@@ -59,7 +59,7 @@ export default function TaxConfigSection() {
           <div className="flex items-center justify-between rounded-t-[1.35rem] px-5 py-4">
             <div>
               <p className="mono text-[0.62rem] uppercase tracking-[0.14em] text-white/45">Tax regime</p>
-              <p className="text-lg font-extrabold text-white">Jurisdiction configuration</p>
+              <p className="text-lg font-medium tracking-[-0.03em] text-white">Jurisdiction configuration</p>
             </div>
             <span className="rounded-full bg-secondary/15 px-3 py-1 text-xs font-bold text-[#6fe3dd]">
               Configurable

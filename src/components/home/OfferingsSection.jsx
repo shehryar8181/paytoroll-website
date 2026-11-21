@@ -20,7 +20,7 @@ const THEMES = [
     button: "inverse",
   },
   {
-    card: "theme-dark !bg-[linear-gradient(140deg,#a31aa1_0%,#5b2a9c_55%,#1a8f8a_120%)]",
+    card: "theme-dark !bg-[image:var(--grad-deep)]",
     pill: "bg-white/15 text-white",
     image: "Bureau team managing multiple client organizations",
     tone: "dark",

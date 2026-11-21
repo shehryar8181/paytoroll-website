@@ -95,7 +95,7 @@ export default function FlexibleRecordsSection() {
 
         <InView as="article" threshold={0.4} className="theme-dark group relative overflow-hidden rounded-[1.35rem] p-7">
           <div aria-hidden className="orb -right-10 -top-10 h-40 w-40 bg-primary/40" />
-          <span className="relative grid h-11 w-11 place-items-center rounded-xl bg-white/10 text-[#ef8bed]">
+          <span className="relative grid h-11 w-11 place-items-center rounded-xl bg-white/10 text-[#c45bc2]">
             <Icon name="lock" className="h-5 w-5" />
           </span>
           <h3 className="relative mt-6 text-lg font-extrabold text-ink">{permissions.title}</h3>
@@ -106,7 +106,7 @@ export default function FlexibleRecordsSection() {
                 <span className="flex-1 text-[0.75rem] font-bold text-white/80">{area}</span>
                 <span
                   className={`mono inline-flex scale-75 items-center gap-1 rounded-full px-2 py-0.5 text-[0.56rem] font-semibold opacity-0 transition-all duration-500 ease-[var(--ease-spring)] group-data-[inview=true]/inview:scale-100 group-data-[inview=true]/inview:opacity-100 ${
-                    allowed ? "bg-secondary/20 text-[#6fe3dd]" : "bg-error/20 text-[#ff9b9b]"
+                    allowed ? "bg-secondary/20 text-[#c45bc2]" : "bg-error/20 text-[#ff9b9b]"
                   }`}
                   style={{ transitionDelay: `${300 + index * 200}ms` }}
                 >

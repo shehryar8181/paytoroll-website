@@ -22,7 +22,7 @@ export default function ProviderReportingSection() {
             </p>
             <p className="flex items-center gap-3 font-semibold text-white">
               The Global Portal includes provider-level reporting structures for:
-              <Icon name="arrow" className="hidden h-5 w-5 shrink-0 text-[#ef8bed] lg:block" />
+              <Icon name="arrow" className="hidden h-5 w-5 shrink-0 text-[#c45bc2] lg:block" />
             </p>
           </div>
         </div>
@@ -45,7 +45,7 @@ export default function ProviderReportingSection() {
                   key={item}
                   className="flex items-center gap-2.5 rounded-xl border border-white/10 bg-white/[0.05] px-3 py-3 text-sm font-bold text-white/85 transition-colors duration-300 hover:bg-white/[0.09]"
                 >
-                  <Icon name={PROVIDER_ICONS[index]} className="h-4 w-4 shrink-0 text-[#ef8bed]" />
+                  <Icon name={PROVIDER_ICONS[index]} className="h-4 w-4 shrink-0 text-[#c45bc2]" />
                   {item}
                 </li>
               ))}
@@ -66,7 +66,7 @@ export default function ProviderReportingSection() {
                 key={client}
                 className="rounded-[1.25rem] border border-white/10 bg-white/[0.03] p-4 transition-all duration-500 hover:-translate-y-1 hover:border-secondary/40"
               >
-                <span className="grid h-9 w-9 place-items-center rounded-xl bg-secondary/15 text-[#6fe3dd]">
+                <span className="grid h-9 w-9 place-items-center rounded-xl bg-secondary/15 text-[#c45bc2]">
                   <Icon name="building" className="h-4 w-4" />
                 </span>
                 <p className="mt-3 text-[0.78rem] font-extrabold text-white/85">{client}</p>
@@ -88,7 +88,7 @@ export default function ProviderReportingSection() {
           reporting configuration within each client organization.
         </p>
         <p className="flex items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.04] p-5 text-[0.95rem] font-semibold text-white">
-          <Icon name="shield" className="mt-0.5 h-5 w-5 shrink-0 text-[#6fe3dd]" />
+          <Icon name="shield" className="mt-0.5 h-5 w-5 shrink-0 text-[#c45bc2]" />
           This gives providers and client organizations distinct reporting
           contexts within the connected PaytoRoll environment.
         </p>

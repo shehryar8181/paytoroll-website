@@ -23,7 +23,7 @@ const PANELS = [
 
 function RoleCard({ item, icon, badge }) {
   return (
-    <article className="surface group p-5 md:p-6">
+    <article className="surface group p-5 md:p-[1.667vw]">
       <div className="flex items-center gap-3.5">
         <span
           className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl transition-transform duration-500 ease-[var(--ease-spring)] group-hover:-rotate-6 group-hover:scale-110 ${badge}`}
@@ -51,7 +51,7 @@ export default function ServicesTeamSection() {
         {PANELS.map((panel, panelIndex) => (
           <div
             key={panel.label}
-            className={`card-soft flex flex-col gap-3 p-3 md:p-4 ${panelIndex === 1 ? "lg:col-start-3" : ""}`}
+            className={`card-soft flex flex-col gap-3 p-3 md:p-[1.111vw] ${panelIndex === 1 ? "lg:col-start-3" : ""}`}
           >
             <div className="flex items-center justify-between px-2 pt-1">
               <p className={`mono text-[0.66rem] font-semibold uppercase tracking-[0.14em] ${panel.tone}`}>
@@ -86,7 +86,7 @@ export default function ServicesTeamSection() {
         </div>
       </div>
 
-      <article className="group relative mt-4 flex flex-col gap-5 overflow-hidden rounded-[1.35rem] border border-dashed border-violet/40 bg-violet/[0.04] p-6 transition-colors duration-500 hover:border-violet md:flex-row md:items-center md:p-7">
+      <article className="group relative mt-4 flex flex-col gap-5 overflow-hidden rounded-[1.35rem] border border-dashed border-violet/40 bg-violet/[0.04] p-6 transition-colors duration-500 hover:border-violet md:flex-row md:items-center md:p-[1.944vw]">
         <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-violet/10 text-violet transition-transform duration-500 ease-[var(--ease-spring)] group-hover:rotate-12 group-hover:scale-110">
           <Icon name="globe" />
         </span>

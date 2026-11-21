@@ -5,7 +5,7 @@ import { CLIENT_RUN_ROLES, PROVIDER_RUN_ROLES } from "@/content/pay-groups";
 
 const PROVIDER_LANES = [
   { label: "Provider team", tone: "bg-violet/20 text-[#c3a8ff]", icon: "users", roles: PROVIDER_RUN_ROLES.slice(0, 2) },
-  { label: "Your approvers", tone: "bg-primary/25 text-[#ef8bed]", icon: "shield", roles: PROVIDER_RUN_ROLES.slice(2, 4) },
+  { label: "Your approvers", tone: "bg-primary/25 text-[#c45bc2]", icon: "shield", roles: PROVIDER_RUN_ROLES.slice(2, 4) },
   { label: "Optional", tone: "bg-white/10 text-white/70", icon: "globe", roles: PROVIDER_RUN_ROLES.slice(4), dashed: true },
 ];
 
@@ -49,7 +49,7 @@ export default function ServicesTeamSection() {
               <Icon name="building" />
             </span>
             <div>
-              <p className="mono text-[0.66rem] uppercase tracking-[0.14em] text-[#6fe3dd]">Arrangement A</p>
+              <p className="mono text-[0.66rem] uppercase tracking-[0.14em] text-[#c45bc2]">Arrangement A</p>
               <h3 className="text-2xl font-extrabold text-ink">Client-run</h3>
             </div>
           </div>
@@ -77,7 +77,7 @@ export default function ServicesTeamSection() {
               <Icon name="link" />
             </span>
             <div>
-              <p className="mono text-[0.66rem] uppercase tracking-[0.14em] text-[#ef8bed]">Arrangement B</p>
+              <p className="mono text-[0.66rem] uppercase tracking-[0.14em] text-[#c45bc2]">Arrangement B</p>
               <h3 className="text-2xl font-extrabold text-ink">Provider-run</h3>
             </div>
           </div>

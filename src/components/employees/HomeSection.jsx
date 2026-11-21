@@ -50,7 +50,7 @@ function HomeScreen() {
             <p className="text-[0.62rem] font-bold text-muted">Leave days</p>
           </div>
           <div className="rounded-2xl bg-ink p-3 text-white">
-            <Icon name="clock" className="h-4 w-4 text-[#6fe3dd]" />
+            <Icon name="clock" className="h-4 w-4 text-[#c45bc2]" />
             <p className="mt-2 text-sm font-black">Clock in</p>
             <p className="text-[0.62rem] font-bold text-white/60">Tap to start</p>
           </div>

@@ -9,21 +9,21 @@ function ConnectBridge() {
   return (
     <div aria-hidden className="mt-5 flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.04] p-3">
       <span className="flex items-center gap-2 rounded-xl bg-white/[0.06] px-3 py-2 text-xs font-bold text-white/85">
-        <Icon name="globe" className="h-4 w-4 text-[#6fe3dd]" />
+        <Icon name="globe" className="h-4 w-4 text-[#c45bc2]" />
         Global Portal
       </span>
       <span className="relative h-px flex-1 overflow-hidden bg-white/15">
-        <span className="absolute inset-0 -translate-x-full animate-[shimmer_2s_linear_infinite] bg-[linear-gradient(90deg,transparent_30%,#6fe3dd_50%,transparent_70%)]" />
+        <span className="absolute inset-0 -translate-x-full animate-[shimmer_2s_linear_infinite] bg-[linear-gradient(90deg,transparent_30%,#c45bc2_50%,transparent_70%)]" />
       </span>
       <span className="relative grid h-9 w-9 place-items-center rounded-full bg-[image:var(--grad-brand)] text-white">
         <span className="absolute inset-0 animate-ping rounded-full bg-primary/30 [animation-duration:2.4s]" />
         <Icon name="link" className="h-4 w-4" />
       </span>
       <span className="relative h-px flex-1 overflow-hidden bg-white/15">
-        <span className="absolute inset-0 -translate-x-full animate-[shimmer_2s_linear_infinite] bg-[linear-gradient(90deg,transparent_30%,#ef8bed_50%,transparent_70%)] [animation-delay:1s]" />
+        <span className="absolute inset-0 -translate-x-full animate-[shimmer_2s_linear_infinite] bg-[linear-gradient(90deg,transparent_30%,#c45bc2_50%,transparent_70%)] [animation-delay:1s]" />
       </span>
       <span className="flex items-center gap-2 rounded-xl bg-white/[0.06] px-3 py-2 text-xs font-bold text-white/85">
-        <Icon name="building" className="h-4 w-4 text-[#ef8bed]" />
+        <Icon name="building" className="h-4 w-4 text-[#c45bc2]" />
         Organization Portal
       </span>
     </div>

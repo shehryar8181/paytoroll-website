@@ -63,7 +63,7 @@ export default function StayInControlSection() {
           </InView>
 
           <p className="mt-6 flex items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.04] p-5 text-[0.95rem] font-semibold text-white">
-            <Icon name="layers" className="mt-0.5 h-5 w-5 shrink-0 text-[#6fe3dd]" />
+            <Icon name="layers" className="mt-0.5 h-5 w-5 shrink-0 text-[#c45bc2]" />
             PaytoRoll’s role is to provide the payroll platform and the agreed
             processing service.
           </p>

@@ -31,7 +31,7 @@ export default function FlowSection() {
           <span data-grow="x" className="block h-full w-full origin-left bg-[image:var(--grad-brand)]" />
         </span>
         <span className="inline-flex items-center gap-2 rounded-full bg-ink px-4 py-2 text-xs font-extrabold text-white shadow-[var(--shadow-md)]">
-          <Icon name="clock" className="h-3.5 w-3.5 text-[#6fe3dd]" />
+          <Icon name="clock" className="h-3.5 w-3.5 text-[#c45bc2]" />
           Payroll cycle
         </span>
       </div>

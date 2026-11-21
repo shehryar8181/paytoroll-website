@@ -13,11 +13,11 @@ const THEMES = [
   {
     card: "theme-dark border border-white/10",
     icon: "sparkle",
-    badge: "bg-primary/25 text-[#ef8bed]",
+    badge: "bg-primary/25 text-[#c45bc2]",
     link: "",
   },
   {
-    card: "theme-dark !bg-[linear-gradient(150deg,#a31aa1_0%,#5b2a9c_60%,#1a8f8a_130%)]",
+    card: "theme-dark !bg-[linear-gradient(150deg,#a31aa1_0%,#5b2a9c_60%,#7e1480_130%)]",
     icon: "building",
     badge: "bg-white/15 text-white",
     link: "!text-white",

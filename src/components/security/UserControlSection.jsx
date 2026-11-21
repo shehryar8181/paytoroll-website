@@ -96,7 +96,7 @@ export default function UserControlSection() {
         <div className="grid gap-4">
           {USER_CONTROL_ITEMS.map((item, index) => (
             <article key={item.title} className="surface group grid gap-5 p-6 sm:grid-cols-[auto_1fr] md:p-7">
-              <span className="grid h-12 w-12 place-items-center rounded-2xl bg-secondary/15 text-[#6fe3dd] transition-all duration-500 ease-[var(--ease-spring)] group-hover:-rotate-6 group-hover:scale-110 group-hover:bg-primary group-hover:text-white">
+              <span className="grid h-12 w-12 place-items-center rounded-2xl bg-secondary/15 text-[#c45bc2] transition-all duration-500 ease-[var(--ease-spring)] group-hover:-rotate-6 group-hover:scale-110 group-hover:bg-primary group-hover:text-white">
                 <Icon name={ITEM_ICONS[index]} />
               </span>
               <div>

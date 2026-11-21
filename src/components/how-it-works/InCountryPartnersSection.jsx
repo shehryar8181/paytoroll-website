@@ -6,13 +6,13 @@ const NODES = [
     label: "Processing team",
     icon: "users",
     position: "left-[20%] top-[22%]",
-    tone: "bg-secondary/20 text-[#6fe3dd]",
+    tone: "bg-secondary/20 text-[#c45bc2]",
   },
   {
     label: "Client approvers",
     icon: "shield",
     position: "left-[80%] top-[22%]",
-    tone: "bg-primary/30 text-[#ef8bed]",
+    tone: "bg-primary/30 text-[#c45bc2]",
   },
   {
     label: "In-country tax partner",
@@ -36,11 +36,11 @@ function PartnerDiagram() {
         <defs>
           <linearGradient id="icp-a" x1="200" y1="200" x2="80" y2="88" gradientUnits="userSpaceOnUse">
             <stop stopColor="#a31aa1" />
-            <stop offset="1" stopColor="#1ec0b9" />
+            <stop offset="1" stopColor="#a31aa1" />
           </linearGradient>
           <linearGradient id="icp-b" x1="200" y1="200" x2="320" y2="88" gradientUnits="userSpaceOnUse">
-            <stop stopColor="#6d3fd0" />
-            <stop offset="1" stopColor="#ef8bed" />
+            <stop stopColor="#7e1480" />
+            <stop offset="1" stopColor="#c45bc2" />
           </linearGradient>
         </defs>
       </svg>
@@ -109,7 +109,7 @@ export default function InCountryPartnersSection() {
             </p>
           </div>
           <p className="mt-7 flex items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.04] p-5 text-[0.95rem] font-semibold leading-relaxed text-white">
-            <Icon name="shield" className="mt-0.5 h-5 w-5 shrink-0 text-[#6fe3dd]" />
+            <Icon name="shield" className="mt-0.5 h-5 w-5 shrink-0 text-[#c45bc2]" />
             This keeps local partner participation distinct from the main
             processing team and the customer’s approval responsibilities.
           </p>

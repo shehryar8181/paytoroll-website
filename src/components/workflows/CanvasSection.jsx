@@ -29,7 +29,7 @@ function CanvasNode({ node }) {
   if (node.shape === "diamond") {
     return (
       <span className={`grid h-12 w-12 rotate-45 place-items-center rounded-xl bg-night ring-2 ${kind.ring} shadow-[0_0_40px_-6px_rgba(109,63,208,0.8)]`}>
-        <Icon name={kind.icon} className="h-5 w-5 -rotate-45 text-[#c4b0ff]" />
+        <Icon name={kind.icon} className="h-5 w-5 -rotate-45 text-[#e8b6e6]" />
       </span>
     );
   }
@@ -74,7 +74,7 @@ export default function CanvasSection() {
             <span className="h-2.5 w-2.5 rounded-full bg-success/70" />
             <span className="mono ml-3 text-[0.66rem] text-white/50">Workflow canvas · Salary change</span>
           </div>
-          <span className="mono rounded-full bg-secondary/15 px-3 py-1 text-[0.62rem] text-[#6fe3dd]">Published</span>
+          <span className="mono rounded-full bg-secondary/15 px-3 py-1 text-[0.62rem] text-[#c45bc2]">Published</span>
         </div>
 
         <div className="bg-dots relative rounded-[1.25rem] bg-night/60 [background-size:18px_18px]">
@@ -83,8 +83,8 @@ export default function CanvasSection() {
               <defs>
                 <linearGradient id="canvas-flow" x1="0" x2="1" y1="0" y2="0">
                   <stop offset="0%" stopColor="#a31aa1" />
-                  <stop offset="55%" stopColor="#6d3fd0" />
-                  <stop offset="100%" stopColor="#1ec0b9" />
+                  <stop offset="55%" stopColor="#7e1480" />
+                  <stop offset="100%" stopColor="#a31aa1" />
                 </linearGradient>
               </defs>
               {[MAIN, UPPER, LOWER].map((d) => (
@@ -106,7 +106,7 @@ export default function CanvasSection() {
                 <circle r="5" fill="#fff">
                   <animateMotion dur="5s" repeatCount="indefinite" path={`${MAIN} ${UPPER.replace("M410 190", "")}`} />
                 </circle>
-                <circle r="5" fill="#6fe3dd">
+                <circle r="5" fill="#c45bc2">
                   <animateMotion dur="5s" begin="2.5s" repeatCount="indefinite" path={`${MAIN} ${LOWER.replace("M410 190", "")} H910`} />
                 </circle>
               </g>
@@ -159,7 +159,7 @@ export default function CanvasSection() {
                 key={type}
                 className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.05] px-3 py-2.5 text-sm font-bold text-white/85"
               >
-                <Icon name={["check", "file", "sparkle", "settings"][index]} className="h-4 w-4 shrink-0 text-[#6fe3dd]" />
+                <Icon name={["check", "file", "sparkle", "settings"][index]} className="h-4 w-4 shrink-0 text-[#c45bc2]" />
                 {type}
               </li>
             ))}

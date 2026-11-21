@@ -42,7 +42,7 @@ export default function RecordsSection() {
               <Icon name="user" />
             </span>
             <div>
-              <p className="mono text-[0.66rem] uppercase tracking-[0.14em] text-[#ef8bed]">Record area</p>
+              <p className="mono text-[0.66rem] uppercase tracking-[0.14em] text-[#c45bc2]">Record area</p>
               <h3 className="text-xl font-extrabold text-ink">Personal information</h3>
             </div>
           </div>
@@ -69,7 +69,7 @@ export default function RecordsSection() {
               <Icon name="building" />
             </span>
             <div>
-              <p className="mono text-[0.66rem] uppercase tracking-[0.14em] text-[#6fe3dd]">Record area</p>
+              <p className="mono text-[0.66rem] uppercase tracking-[0.14em] text-[#c45bc2]">Record area</p>
               <h3 className="text-xl font-extrabold text-ink">Employment information</h3>
             </div>
           </div>
@@ -96,7 +96,7 @@ export default function RecordsSection() {
 
       <div className="mt-4 grid gap-4 md:grid-cols-2 lg:gap-6">
         <article className="surface flex gap-5 p-6 md:p-7">
-          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white/[0.07] text-[#6fe3dd]">
+          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white/[0.07] text-[#c45bc2]">
             <Icon name="shield" className="h-5 w-5" />
           </span>
           <div>
@@ -108,7 +108,7 @@ export default function RecordsSection() {
           </div>
         </article>
         <article className="surface flex gap-5 p-6 md:p-7">
-          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white/[0.07] text-[#ef8bed]">
+          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white/[0.07] text-[#c45bc2]">
             <Icon name="layers" className="h-5 w-5" />
           </span>
           <div>
@@ -122,7 +122,7 @@ export default function RecordsSection() {
       </div>
 
       <p className="mt-8 flex items-start gap-4 rounded-[1.5rem] border border-white/10 bg-white/[0.04] p-6 text-lg font-bold leading-relaxed text-white md:p-7">
-        <Icon name="check" className="mt-1 h-5 w-5 shrink-0 text-[#6fe3dd]" strokeWidth={2.4} />
+        <Icon name="check" className="mt-1 h-5 w-5 shrink-0 text-[#c45bc2]" strokeWidth={2.4} />
         Outcome: Personal and employment information is organized as part of the
         employee’s wider record rather than being maintained only in disconnected
         files.

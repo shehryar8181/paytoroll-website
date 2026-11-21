@@ -1,4 +1,5 @@
 import { Children, cloneElement, isValidElement } from "react";
+import AccentTitle from "@/components/ui/AccentTitle";
 import HeroFit from "@/components/ui/HeroFit";
 import HeroOrbit from "@/components/ui/HeroOrbit";
 
@@ -23,7 +24,7 @@ export default function PageHero({
           "data-hero-item": "",
           className:
             index === 0
-              ? "mt-6 max-w-xl text-base leading-relaxed text-ink/80 md:text-lg"
+              ? "mt-7 max-w-xl text-base leading-relaxed text-ink/80 md:text-[1.15rem]"
               : "mt-4 max-w-xl text-base leading-relaxed text-muted",
         })
       : child,
@@ -35,9 +36,8 @@ export default function PageHero({
       className="relative flex min-h-svh flex-col overflow-hidden pb-6 pt-[calc(var(--header-h)+1.75rem)]"
     >
       <div aria-hidden className="pointer-events-none absolute inset-0">
-        <div className="bg-grid mask-radial absolute inset-0 opacity-70" />
-        <div className="orb -right-20 -top-10 h-[28rem] w-[28rem] animate-[float-y_9s_ease-in-out_infinite] bg-primary/20" />
-        <div className="orb -left-32 top-1/3 h-[24rem] w-[24rem] animate-[float-y_11s_ease-in-out_infinite_reverse] bg-secondary/20" />
+        <div className="orb right-[-8%] top-[-12%] h-[40rem] w-[40rem] animate-[float-y_12s_ease-in-out_infinite] bg-primary/[0.1]" />
+        <div className="absolute inset-x-0 bottom-0 h-px bg-[linear-gradient(90deg,transparent,var(--line)_20%,var(--line)_80%,transparent)]" />
       </div>
 
       <HeroFit className="container-wide grid items-center gap-14 py-6 lg:grid-cols-[1.08fr_0.92fr] lg:gap-16">
@@ -49,9 +49,9 @@ export default function PageHero({
           ) : null}
           <h1
             data-hero-item
-            className="mt-5 max-w-[16ch] text-[2.3rem] font-extrabold leading-[1.05] tracking-[-0.04em] text-ink md:text-[5.6vw] lg:text-[3.8vw]"
+            className="mt-6 max-w-[15ch] text-[2.6rem] font-medium leading-[0.98] tracking-[-0.05em] text-ink md:text-[6.4vw] lg:text-[4.3vw]"
           >
-            {title}
+            <AccentTitle brand>{title}</AccentTitle>
           </h1>
           {paragraphs}
           {actions ? (

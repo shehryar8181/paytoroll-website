@@ -27,7 +27,7 @@ export default function ComplianceSection() {
           <div aria-hidden className="bg-grid mask-radial pointer-events-none absolute inset-0 opacity-60" />
           <div aria-hidden className="orb -right-16 -top-16 h-56 w-56 bg-primary/40" />
           <div className="relative">
-            <span className="mono rounded-full bg-white/10 px-3 py-1 text-[0.62rem] uppercase tracking-[0.14em] text-[#6fe3dd]">
+            <span className="mono rounded-full bg-white/10 px-3 py-1 text-[0.62rem] uppercase tracking-[0.14em] text-[#c45bc2]">
               Rules
             </span>
             <span className="mt-6 grid h-12 w-12 place-items-center rounded-2xl bg-[linear-gradient(135deg,var(--primary),var(--violet))] text-white">
@@ -40,7 +40,7 @@ export default function ComplianceSection() {
             {REGIME_PARTS.map((part) => (
               <span
                 key={part}
-                className="rounded-full border border-white/15 bg-white/[0.05] px-3 py-1.5 text-xs font-bold text-white/75 transition-colors hover:border-[#6fe3dd]/50 hover:text-white"
+                className="rounded-full border border-white/15 bg-white/[0.05] px-3 py-1.5 text-xs font-bold text-white/75 transition-colors hover:border-[#c45bc2]/50 hover:text-white"
               >
                 {part}
               </span>

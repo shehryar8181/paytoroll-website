@@ -6,37 +6,32 @@ import { SITE } from "@/content/site";
 
 export default function Footer() {
   return (
-    <footer className="sheet theme-dark my-2 overflow-hidden md:my-[1vw]">
-      <div aria-hidden className="pointer-events-none absolute inset-0">
-        <div className="orb -bottom-40 left-1/4 h-96 w-[40rem] bg-primary/25" />
-        <div className="orb -bottom-40 right-0 h-80 w-96 bg-secondary/15" />
-      </div>
-
-      <div className="container-wide relative grid gap-14 pb-10 pt-20 lg:grid-cols-[1.1fr_2.4fr]">
+    <footer className="sheet relative mb-5 md:mb-[1vw] pb-5 md:pb-[2vw] overflow-hidden bg-white">
+      <div className="container-wide relative grid gap-14 py-10 md:py-[4vw] lg:grid-cols-[1.1fr_2.4fr]">
         <div>
-          <Logo className="bg-white px-4 py-2.5" />
-          <p className="mt-6 max-w-xs text-base leading-relaxed text-white/60">{SITE.tagline}</p>
-          <div className="mono mt-8 flex flex-wrap gap-2 text-[0.7rem] text-white/60">
+          <Logo className="-ml-2" />
+          <p className="mt-6 max-w-xs text-[1.35rem] leading-snug tracking-[-0.02em] text-ink">
+            {SITE.tagline}
+          </p>
+          <div className="mt-8 flex flex-wrap gap-2 text-xs font-medium text-muted">
             {["English", "العربية", "ไทย"].map((lang) => (
-              <span key={lang} className="rounded-full border border-white/10 px-3 py-1.5">
+              <span key={lang} className="rounded-full border border-line bg-page px-3.5 py-1.5">
                 {lang}
               </span>
             ))}
           </div>
         </div>
 
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4">
           {FOOTER.map((group) => (
             <div key={group.title}>
-              <p className="mono text-[0.68rem] uppercase tracking-[0.14em] text-secondary">
-                {group.title}
-              </p>
-              <ul className="mt-5 space-y-3">
+              <p className="eyebrow">{group.title}</p>
+              <ul className="mt-6 space-y-3">
                 {group.links.map((link) => (
                   <li key={`${group.title}-${link.href}`}>
                     <Link
                       href={link.href}
-                      className="group relative inline-flex items-center text-[0.95rem] text-white/65 transition-colors duration-300 hover:text-white"
+                      className="group relative inline-flex items-center text-[0.95rem] text-muted transition-colors duration-300 hover:text-ink"
                     >
                       <span className="h-px w-0 bg-primary transition-all duration-500 ease-[var(--ease-out)] group-hover:mr-2 group-hover:w-3" />
                       {link.label}
@@ -49,17 +44,17 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="container-wide relative flex items-end justify-between gap-6 border-t border-white/10 pt-8">
-        <p className="mono text-xs text-white/45">© {SITE.name}. All rights reserved.</p>
+      <div className="container-wide relative flex items-end justify-between gap-6 border-t border-line pt-8">
+        <p className="mono text-xs text-muted">© {SITE.name}. All rights reserved.</p>
         <BackToTop />
       </div>
 
-      <div
+      {/* <div
         aria-hidden
-        className="footer-wordmark relative select-none px-[2vw] pb-[1vw] pt-6 text-center text-[clamp(4rem,19vw,17rem)] font-black leading-[0.8] tracking-[-0.06em]"
+        className="footer-wordmark relative select-none px-[2vw] pb-[3vw] pt-8 text-center text-[20vw] lg:text-[19.4vw] font-medium leading-[0.9] tracking-[-0.075em]"
       >
         {SITE.name}
-      </div>
+      </div> */}
     </footer>
   );
 }

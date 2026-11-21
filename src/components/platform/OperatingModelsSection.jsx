@@ -10,8 +10,8 @@ const PORTALS = [
 ];
 
 const MODEL_THEMES = [
-  { icon: "users", badge: "bg-secondary/15 text-[#6fe3dd]", ring: "from-secondary/60" },
-  { icon: "sparkle", badge: "bg-primary/25 text-[#ef8bed]", ring: "from-primary/70" },
+  { icon: "users", badge: "bg-secondary/15 text-[#c45bc2]", ring: "from-secondary/60" },
+  { icon: "sparkle", badge: "bg-primary/25 text-[#c45bc2]", ring: "from-primary/70" },
   { icon: "building", badge: "bg-violet/30 text-[#b9a1f0]", ring: "from-violet/70" },
 ];
 
@@ -44,7 +44,7 @@ export default function OperatingModelsSection() {
                 key={label}
                 className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.06] px-3 py-1.5 text-xs font-bold text-white/80"
               >
-                <Icon name={icon} className="h-3.5 w-3.5 text-[#6fe3dd]" />
+                <Icon name={icon} className="h-3.5 w-3.5 text-[#c45bc2]" />
                 {label}
               </span>
             ))}

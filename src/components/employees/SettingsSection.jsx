@@ -22,7 +22,7 @@ export default function SettingsSection() {
       <div className="theme-dark mt-3 overflow-hidden rounded-[1.35rem] p-6 md:p-7">
         <div aria-hidden className="orb -right-12 -top-12 h-40 w-40 bg-primary/50" />
         <div className="relative flex items-center gap-3">
-          <span className="grid h-10 w-10 place-items-center rounded-xl bg-white/10 text-[#6fe3dd]">
+          <span className="grid h-10 w-10 place-items-center rounded-xl bg-white/10 text-[#c45bc2]">
             <Icon name="globe" className="h-5 w-5" />
           </span>
           <h3 className="text-lg font-extrabold">Languages</h3>

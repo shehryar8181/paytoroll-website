@@ -24,7 +24,7 @@ export default function LanguagePhone() {
 
   return (
     <div className="relative mx-auto w-full max-w-xl">
-      <div className="relative mx-auto w-[min(19rem,80%)]">
+      <div className="relative mx-auto w-[min(19rem,80%)] md:w-[28.5vw] lg:w-[20.5vw]">
         <div className="relative rounded-[2.8rem] border-[10px] border-ink bg-ink shadow-[var(--shadow-lg)]">
           <span className="absolute left-1/2 top-2 z-10 h-5 w-20 -translate-x-1/2 rounded-full bg-ink" />
           <div dir={lang.dir} className="overflow-hidden rounded-[2.1rem] bg-white">

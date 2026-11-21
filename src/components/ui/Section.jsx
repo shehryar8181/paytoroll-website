@@ -1,7 +1,9 @@
+import AccentTitle from "@/components/ui/AccentTitle";
+
 const TONES = {
   page: "",
   white: "sheet bg-white",
-  tint: "sheet bg-[linear-gradient(180deg,#fbf3fb_0%,#f2fbfa_100%)]",
+  tint: "sheet bg-white",
   dark: "sheet theme-dark",
 };
 
@@ -9,6 +11,7 @@ const TONES = {
  * tone: "page" (default, sits on the page background), "white" and "tint"
  * render as inset rounded sheets, "dark" renders a night sheet.
  * `surface` is kept as a shorthand for tone="white".
+ * Left-aligned headers split into title (left) and lead + aside (right) on large screens.
  */
 export default function Section({
   id,
@@ -25,6 +28,7 @@ export default function Section({
 }) {
   const resolved = tone ?? (surface ? "white" : "page");
   const centered = align === "center";
+  const split = !centered && (lead || aside);
 
   return (
     <section
@@ -33,9 +37,8 @@ export default function Section({
     >
       {resolved === "dark" ? (
         <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]">
-          <div className="bg-grid mask-radial absolute inset-0 opacity-60" />
-          <div className="orb -left-24 -top-24 h-80 w-80 bg-primary/35" />
-          <div className="orb -bottom-32 right-0 h-96 w-96 bg-secondary/20" />
+          <div className="orb -left-40 -top-48 h-[34rem] w-[34rem] bg-primary/[0.22]" />
+          <div className="orb -bottom-48 -right-32 h-[30rem] w-[30rem] bg-primary/[0.1] md:h-120 md:w-120" />
         </div>
       ) : null}
       <div
@@ -44,21 +47,28 @@ export default function Section({
         {eyebrow || title || lead ? (
           <header
             className={
-              aside
-                ? "grid items-end gap-8 lg:grid-cols-[1.4fr_1fr]"
-                : centered
-                  ? "mx-auto flex max-w-3xl flex-col items-center text-center"
+              centered
+                ? "mx-auto flex max-w-3xl flex-col items-center text-center"
+                : split
+                  ? "grid items-end gap-6 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-16"
                   : "max-w-4xl"
             }
           >
             <div className={centered ? "flex flex-col items-center" : undefined}>
               {eyebrow ? <p className="eyebrow">{eyebrow}</p> : null}
-              {title ? <h2 className="section-title mt-5">{title}</h2> : null}
-              {lead ? (
-                <p className={`section-lead ${centered ? "mx-auto" : ""}`}>{lead}</p>
+              {title ? (
+                <h2 className="section-title mt-5">
+                  <AccentTitle>{title}</AccentTitle>
+                </h2>
               ) : null}
+              {lead && centered ? <p className="section-lead mx-auto">{lead}</p> : null}
             </div>
-            {aside ? <div className="lg:pb-2">{aside}</div> : null}
+            {split ? (
+              <div className="lg:pb-2">
+                {lead ? <p className="section-lead mt-0 lg:max-w-none">{lead}</p> : null}
+                {aside ? <div className={lead ? "mt-6" : undefined}>{aside}</div> : null}
+              </div>
+            ) : null}
           </header>
         ) : null}
         {children}

@@ -109,7 +109,7 @@ export default function InsideRunSection() {
           <ul className="grid gap-3">
             {INSIDE_RUN.map((item, index) => (
               <li key={item.title} className="surface group flex gap-4 p-5 md:p-6">
-                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white/[0.06] text-[#6fe3dd] transition-all duration-500 ease-[var(--ease-spring)] group-hover:-rotate-6 group-hover:scale-110 group-hover:bg-primary group-hover:text-white">
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white/[0.06] text-[#c45bc2] transition-all duration-500 ease-[var(--ease-spring)] group-hover:-rotate-6 group-hover:scale-110 group-hover:bg-primary group-hover:text-white">
                   <Icon name={ICONS[index]} className="h-5 w-5" />
                 </span>
                 <div>

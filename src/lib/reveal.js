@@ -243,11 +243,12 @@ function counters(root) {
 /**
  * Builds all declarative scroll animations for the visible page.
  * Must be called inside a gsap.context so everything reverts on navigation.
+ * Hero entrance stays CSS-only — GSAP inline styles on [data-hero-item]
+ * cause hydration mismatches under cacheComponents.
  */
 export function setupReveals(root, ctx, { heroDelay = 0.1 } = {}) {
-  [...root.querySelectorAll("[data-hero]")]
-    .filter(isVisible)
-    .forEach((hero) => heroTimelines(hero, heroDelay));
+  void heroDelay;
+  void heroTimelines;
 
   const titles = [...root.querySelectorAll(TITLES)].filter(
     (el) => isVisible(el) && !el.closest(SKIP),

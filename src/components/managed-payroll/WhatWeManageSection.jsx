@@ -82,7 +82,7 @@ export default function WhatWeManageSection() {
         >
           <div aria-hidden className="orb -right-10 -top-16 h-48 w-48 bg-primary/50" />
           <div aria-hidden className="orb -bottom-20 left-10 h-40 w-40 bg-secondary/30" />
-          <span className="mono relative inline-flex items-center gap-2 text-[0.66rem] uppercase tracking-[0.14em] text-[#6fe3dd]">
+          <span className="mono relative inline-flex items-center gap-2 text-[0.66rem] uppercase tracking-[0.14em] text-[#c45bc2]">
             <span className="h-1.5 w-1.5 rounded-full bg-secondary" />
             The result
           </span>

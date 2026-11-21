@@ -3,9 +3,9 @@ import Section from "@/components/ui/Section";
 import { VARIABLE_ITEMS } from "@/content/tax-and-compliance";
 
 const TOKENS = {
-  entity: "bg-secondary/15 text-[#6fe3dd] ring-secondary/30",
-  employee: "bg-primary/20 text-[#ef8bed] ring-primary/40",
-  table: "bg-violet/25 text-[#c4b0ff] ring-violet/40",
+  entity: "bg-secondary/15 text-[#c45bc2] ring-secondary/30",
+  employee: "bg-primary/20 text-[#c45bc2] ring-primary/40",
+  table: "bg-violet/25 text-[#e8b6e6] ring-violet/40",
   result: "bg-white/10 text-white ring-white/15",
 };
 
@@ -66,7 +66,7 @@ export default function VariablesSection() {
                       ),
                     )}
                     {row === LINES.length - 1 ? (
-                      <span className="ml-0.5 h-4 w-0.5 animate-pulse bg-[#6fe3dd]" />
+                      <span className="ml-0.5 h-4 w-0.5 animate-pulse bg-[#c45bc2]" />
                     ) : null}
                   </span>
                 </li>

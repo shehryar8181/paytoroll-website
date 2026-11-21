@@ -14,6 +14,7 @@ export default function PlatformSection() {
     <Section
       tone="dark"
       wide
+      className="py-15 md:py-[6vw] mt-15 md:mt-[6vw]"
       eyebrow="The platform"
       title="Three connected experiences. One payroll operation."
       lead="PaytoRoll brings the different people involved in payroll into connected workspaces, each designed around their responsibilities."

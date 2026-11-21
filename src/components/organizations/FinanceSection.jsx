@@ -29,7 +29,7 @@ function LedgerMock() {
           <p className="mono text-[0.62rem] uppercase tracking-[0.14em] text-white/45">General ledger</p>
           <p className="text-lg font-extrabold text-white">Account tree</p>
         </div>
-        <span className="rounded-full bg-secondary/15 px-3 py-1 text-xs font-bold text-[#6fe3dd]">Mapped</span>
+        <span className="rounded-full bg-secondary/15 px-3 py-1 text-xs font-bold text-[#c45bc2]">Mapped</span>
       </div>
 
       <ul className="grid gap-1 rounded-[1.35rem] bg-night/60 p-2.5">
@@ -39,7 +39,7 @@ function LedgerMock() {
             className="flex translate-x-3 items-center gap-3 rounded-xl px-3 py-2.5 opacity-0 transition-all duration-700 ease-[var(--ease-out)] hover:bg-white/[0.05] group-data-[inview=true]/inview:translate-x-0 group-data-[inview=true]/inview:opacity-100"
             style={{ paddingLeft: `${0.75 + depth * 1.4}rem`, transitionDelay: `${200 + index * 110}ms` }}
           >
-            {depth ? <span className="h-px w-3 bg-white/25" /> : <Icon name="layers" className="h-4 w-4 text-[#ef8bed]" />}
+            {depth ? <span className="h-px w-3 bg-white/25" /> : <Icon name="layers" className="h-4 w-4 text-[#c45bc2]" />}
             <span className="mono text-xs text-white/45">{code}</span>
             <span className="flex-1 text-sm font-bold text-white/85">{name}</span>
             <span className="mono text-[0.62rem] text-white/35">{depth ? "Line" : "Group"}</span>
@@ -58,7 +58,7 @@ function LedgerMock() {
             </span>
           ))}
         </div>
-        <div className="flex items-center gap-2 rounded-full bg-primary/20 px-3 py-1.5 text-xs font-bold text-[#ef8bed]">
+        <div className="flex items-center gap-2 rounded-full bg-primary/20 px-3 py-1.5 text-xs font-bold text-[#c45bc2]">
           <Icon name="chart" className="h-3.5 w-3.5" />
           <span data-count="12" className="mono">12</span> KPIs
         </div>
@@ -77,7 +77,7 @@ export default function FinanceSection() {
       lead="Payroll is an important part of financial management. Finance teams need to understand how payroll costs are organized and how payroll information relates to their accounting and reporting structures."
       aside={
         <p className="flex items-start gap-3 rounded-[1.35rem] border border-white/10 bg-white/[0.04] p-5 text-base font-semibold leading-relaxed text-white">
-          <Icon name="settings" className="mt-0.5 h-5 w-5 shrink-0 text-[#6fe3dd]" />
+          <Icon name="settings" className="mt-0.5 h-5 w-5 shrink-0 text-[#c45bc2]" />
           PaytoRoll provides configuration for organizing these financial outputs.
         </p>
       }

@@ -96,7 +96,7 @@ export default function ValidationSection() {
       </div>
 
       <p className="mt-12 flex items-center gap-4 rounded-[1.5rem] bg-ink p-6 text-lg font-bold leading-snug text-white md:p-7">
-        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-white/10 text-[#6fe3dd]">
+        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-white/10 text-[#c45bc2]">
           <Icon name="check" className="h-5 w-5" strokeWidth={2.4} />
         </span>
         The result: Employee information goes through a review and approval step

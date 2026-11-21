@@ -109,7 +109,7 @@ export default function SharedSettingsSection() {
         <InView threshold={0.3} aria-hidden className="relative rounded-[1.5rem] bg-ink p-2">
           <div className="flex items-center justify-between px-4 py-3">
             <p className="mono text-[0.6rem] uppercase tracking-[0.14em] text-white/50">Provider configuration</p>
-            <span className="rounded-full bg-secondary/20 px-2.5 py-0.5 text-[0.66rem] font-bold text-[#6fe3dd]">Shared</span>
+            <span className="rounded-full bg-secondary/20 px-2.5 py-0.5 text-[0.66rem] font-bold text-[#c45bc2]">Shared</span>
           </div>
           <div className="grid gap-1.5 rounded-[1.1rem] bg-night/70 p-2">
             {["Regime A", "Regime B", "Regime C"].map((regime, index) => (

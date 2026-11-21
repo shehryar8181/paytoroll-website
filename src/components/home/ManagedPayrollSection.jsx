@@ -10,6 +10,7 @@ export default function ManagedPayrollSection() {
       wide
       eyebrow="Managed payroll"
       title="We manage the processing. You retain control."
+      className="pt-15 md:pt-[6vw]"
       aside={
         <div className="space-y-4 text-base leading-relaxed text-muted">
           <p>
@@ -68,13 +69,13 @@ export default function ManagedPayrollSection() {
         </div>
       </div>
 
-      <div className="mt-8 flex flex-col items-start justify-between gap-6 rounded-[1.5rem] border border-dashed border-line p-6 md:flex-row md:items-center">
-        <p className="flex max-w-3xl items-start gap-3 text-[0.95rem] text-muted">
-          <Icon name="globe" className="mt-0.5 h-5 w-5 shrink-0 text-secondary-dark" />
+      <div className="mt-8 flex flex-col bg-grad-deep items-start justify-between gap-6 rounded-3xl p-6 md:flex-row md:items-center">
+        <p className="flex max-w-3xl items-start gap-3 text-[0.95rem] text-zinc-300">
+          <Icon name="globe" className="mt-0.5 h-5 w-5 shrink-0 text-white" />
           An optional in-country tax partner can also participate in local tax and
           filing activities where the operating arrangement requires it.
         </p>
-        <ButtonLink href="/solutions/managed-payroll" variant="ghost" className="shrink-0">
+        <ButtonLink href="/solutions/managed-payroll" variant="inverse" className="shrink-0">
           Learn about managed payroll services
         </ButtonLink>
       </div>

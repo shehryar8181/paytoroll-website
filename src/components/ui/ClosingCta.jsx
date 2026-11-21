@@ -1,4 +1,5 @@
 import { Children, cloneElement, isValidElement } from "react";
+import AccentTitle from "@/components/ui/AccentTitle";
 import ButtonLink from "@/components/ui/ButtonLink";
 import Marquee from "@/components/ui/Marquee";
 
@@ -17,35 +18,40 @@ export default function ClosingCta({
   const paragraphs = Children.toArray(children).map((child) =>
     isValidElement(child)
       ? cloneElement(child, {
-          className: "mt-5 max-w-2xl text-base leading-relaxed text-white/70 md:text-lg",
+          className: "mt-6 max-w-xl text-base leading-relaxed text-white/70 md:text-lg",
         })
       : child,
   );
 
   return (
-    <section className="pt-16">
-      <div className="sheet theme-dark relative overflow-hidden">
+    <section className="py-15 md:py-[6vw]">
+      <div className="sheet theme-dark grain relative overflow-hidden pt-10 md:pt-[4vw]">
         <div aria-hidden className="pointer-events-none absolute inset-0">
-          <div className="bg-grid mask-radial absolute inset-0 opacity-70" />
-          <div className="orb -left-24 top-0 h-[26rem] w-[26rem] animate-[float-y_10s_ease-in-out_infinite] bg-primary/40" />
-          <div className="orb -right-10 bottom-0 h-[22rem] w-[22rem] animate-[float-y_12s_ease-in-out_infinite_reverse] bg-secondary/25" />
+          <div className="orb -bottom-1/2 left-1/2 h-[60rem] w-[80rem] -translate-x-1/2 bg-primary/[0.35]" />
           <div
-            data-parallax="50"
-            className="absolute -right-40 top-1/2 hidden h-[44rem] w-[44rem] -translate-y-1/2 lg:block"
+            data-parallax="40"
+            className="absolute -right-48 top-1/2 hidden h-[46rem] w-[46rem] -translate-y-1/2 lg:block"
           >
-            <div className="absolute inset-0 animate-[spin-slow_40s_linear_infinite] rounded-full bg-[conic-gradient(from_0deg,transparent_0deg,rgba(163,26,161,0.55)_90deg,transparent_160deg,rgba(30,192,185,0.45)_250deg,transparent_330deg)] opacity-60" />
-            <div className="absolute inset-[18%] rounded-full border border-white/10" />
-            <div className="absolute inset-[32%] rounded-full border border-dashed border-white/10" />
+            <div className="absolute inset-0 rounded-full border border-white/[0.07]" />
+            <div className="absolute inset-[14%] rounded-full border border-white/[0.07]" />
+            <div className="absolute inset-[28%] rounded-full border border-dashed border-white/10" />
+            <div className="absolute inset-0 animate-[spin-slow_36s_linear_infinite]">
+              <span className="absolute left-1/2 top-0 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#e07ade] shadow-[0_0_24px_#e07ade]" />
+            </div>
+            <div className="absolute inset-[14%] animate-[spin-slow_24s_linear_infinite_reverse]">
+              <span className="absolute bottom-0 left-1/2 h-2 w-2 -translate-x-1/2 translate-y-1/2 rounded-full bg-secondary shadow-[0_0_18px_var(--secondary)]" />
+            </div>
           </div>
         </div>
 
-        <div className="container-site relative py-24 md:py-32">
-          <h2 data-split className="max-w-[18ch] text-[2.1rem] md:text-[5.4vw] lg:text-[3.7vw] font-extrabold leading-[1.02] tracking-[-0.045em] text-white">
-            {title}
+        <div className="container-site relative pb-10 md:pb-[4vw]">
+          <p className="eyebrow">Get started</p>
+          <h2 data-split className="mt-6 max-w-[16ch] text-[2.4rem] font-medium leading-[0.98] tracking-[-0.05em] text-white md:text-[6vw] lg:text-[4.4vw]">
+            <AccentTitle brand>{title}</AccentTitle>
           </h2>
           {paragraphs}
-          <div className="mt-11 flex flex-wrap items-center gap-x-6 gap-y-4">
-            <ButtonLink href={href} variant="inverse" data-magnetic="0.4" className="min-h-14 px-7 text-base">
+          <div className="mt-12 flex flex-wrap items-center gap-x-6 gap-y-4">
+            <ButtonLink href={href} variant="inverse" data-magnetic="0.4" className="min-h-14 text-base">
               {label}
             </ButtonLink>
             {secondary}
@@ -57,11 +63,11 @@ export default function ClosingCta({
           items={["Payroll operations", "Your way", "Connected", "Controlled", "Multi-entity"]}
           duration={50}
           gap="3rem"
-          className="relative border-t border-white/10 py-6"
-          renderItem={(item) => (
-            <span className="flex items-center gap-12 text-[2rem] md:text-[4vw] font-black tracking-[-0.03em] text-transparent [-webkit-text-stroke:1px_rgba(255,255,255,0.18)]">
-              {item}
-              <span className="h-3 w-3 rounded-full bg-primary/60" />
+          className="relative border-t border-white/10 py-7"
+          renderItem={(item, index) => (
+            <span className="flex items-center gap-12 whitespace-nowrap text-[2.2rem] tracking-[-0.03em] text-white/25 md:text-[4.4vw]">
+              <span className={index % 2 ? "title-accent !text-white/35" : "font-medium"}>{item}</span>
+              <span className="text-[0.5em] text-[#e07ade]">✦</span>
             </span>
           )}
         />

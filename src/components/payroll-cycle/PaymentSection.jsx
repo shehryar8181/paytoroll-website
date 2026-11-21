@@ -61,7 +61,7 @@ export default function PaymentSection() {
       </div>
 
       <p className="mt-10 flex items-center gap-4 rounded-[1.5rem] bg-ink p-6 text-lg font-bold leading-snug text-white md:p-7">
-        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-white/10 text-[#6fe3dd]">
+        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-white/10 text-[#c45bc2]">
           <Icon name="lock" className="h-5 w-5" />
         </span>
         Customer funding, bank mandates and payment authorization remain with the
