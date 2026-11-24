@@ -8,11 +8,11 @@ const CARDS = [
   ["Approvals", "Items waiting on you", "check", "bg-warning/15 text-[#b7791f]"],
 ];
 
-export default function EmployeeShot() {
+export default function EmployeeShot({ showCaption = true }) {
   return (
     <ProductFrame
       title="Employee Self-Service"
-      caption="Replace with authentic employee home and payslip screenshots"
+      caption={showCaption ? "Replace with authentic employee home and payslip screenshots" : null}
     >
       <div className="grid gap-2.5 sm:grid-cols-2">
         {CARDS.map(([title, body, icon, tone]) => (

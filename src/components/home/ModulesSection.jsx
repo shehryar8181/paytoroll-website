@@ -1,40 +1,18 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState, useSyncExternalStore } from "react";
-import { A11y, FreeMode, Keyboard, Mousewheel } from "swiper/modules";
-import { Swiper, SwiperSlide } from "swiper/react";
-import "swiper/css";
-import "swiper/css/free-mode";
+import { useEffect, useRef } from "react";
 import Icon from "@/components/ui/Icon";
-import Section from "@/components/ui/Section";
+import ImagePlaceholder from "@/components/ui/ImagePlaceholder";
 import { PAYROLL_MODULES } from "@/content/home";
-
-function NavButton({ direction, disabled, onClick }) {
-  const prev = direction === "prev";
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      disabled={disabled}
-      aria-label={prev ? "Previous module" : "Next module"}
-      className="grid h-14 w-14 place-items-center rounded-full border border-ink/15 text-ink transition-[background-color,color,border-color,opacity] duration-300 hover:border-ink hover:bg-ink hover:text-white disabled:pointer-events-none disabled:opacity-30"
-    >
-      <Icon name="arrow" className={`h-5 w-5 ${prev ? "rotate-180" : ""}`} />
-    </button>
-  );
-}
-
-// Gap lives in slide padding so it scales in rem; Swiper's spaceBetween is px-only.
-const SLIDE_WIDTH = "!h-auto !w-[19.5rem] shrink-0 pr-4 md:!w-[22rem]";
-const noopSubscribe = () => () => {};
+import { gsap, prefersReducedMotion, watchLive } from "@/lib/motion";
 
 function ModuleCard({ module, index, total }) {
   return (
     <Link
       href={module.href}
       draggable={false}
-      className="group relative isolate flex h-full min-h-[26rem] flex-col overflow-hidden rounded-[1.5rem] bg-white p-7 ring-1 ring-line transition-[box-shadow] duration-500 hover:shadow-[var(--shadow-lg)] md:min-h-[24rem]"
+      className="group relative isolate flex h-full min-h-[27rem] w-[19.5rem] shrink-0 snap-start flex-col overflow-hidden rounded-[1.75rem] bg-white p-5 ring-1 ring-line transition-[box-shadow] duration-500 hover:shadow-[var(--shadow-lg)] md:w-[23rem] pin-lg:min-h-0"
     >
       <span
         aria-hidden
@@ -45,25 +23,28 @@ function ModuleCard({ module, index, total }) {
         className="orb -bottom-24 -right-24 -z-10 h-64 w-64 bg-primary/0 transition-colors duration-700 group-hover:bg-primary/45"
       />
 
-      <div className="flex items-start justify-between">
-        <span className="mono text-xs font-medium text-muted transition-colors duration-500 group-hover:text-white/50">
+      <div className="relative grid min-h-[11rem] flex-1">
+        <ImagePlaceholder
+          ratio="auto"
+          spec="4:3"
+          label={`${module.title} module screen`}
+          className="!rounded-[1.25rem]"
+        />
+        <span className="mono absolute left-4 top-4 text-[0.66rem] font-medium text-muted">
           {String(index + 1).padStart(2, "0")} / {total}
-        </span>
-        <span className="grid h-12 w-12 place-items-center rounded-full bg-primary-soft text-primary transition-[background-color,color,transform] duration-500 ease-[var(--ease-spring)] group-hover:rotate-[-8deg] group-hover:scale-110 group-hover:bg-primary group-hover:text-white">
-          <Icon name={module.icon} className="h-5 w-5" />
         </span>
       </div>
 
-      <div className="mt-auto pt-16">
-        <h3 className="text-[1.85rem] font-medium leading-[1.02] tracking-[-0.04em] text-ink transition-colors duration-500 group-hover:text-white">
+      <div className="px-2 pb-2 pt-6">
+        <h3 className="text-[1.75rem] font-medium leading-[1.02] tracking-[-0.04em] text-ink transition-colors duration-500 group-hover:text-white">
           {module.title}
         </h3>
-        <p className="mt-4 text-[0.95rem] leading-relaxed text-muted transition-colors duration-500 group-hover:text-white/65">
+        <p className="mt-3 text-[0.92rem] leading-relaxed text-muted transition-colors duration-500 group-hover:text-white/65">
           {module.body}
         </p>
-        <span className="mt-7 inline-flex items-center gap-3 text-sm font-medium text-ink transition-colors duration-500 group-hover:text-white">
+        <span className="mt-5 inline-flex items-center gap-3 text-sm font-medium text-ink transition-colors duration-500 group-hover:text-white">
           Explore module
-          <span className="grid h-8 w-8 place-items-center rounded-full border border-ink/15 transition-[transform,background-color,border-color] duration-500 ease-[var(--ease-out)] group-hover:translate-x-1 group-hover:border-transparent group-hover:bg-white group-hover:text-ink">
+          <span className="grid h-8 w-8 place-items-center rounded-full border border-ink/15 transition-[transform,background-color,border-color,color] duration-500 ease-[var(--ease-out)] group-hover:translate-x-1 group-hover:border-transparent group-hover:bg-white group-hover:text-ink">
             <Icon name="arrow" className="h-3.5 w-3.5" />
           </span>
         </span>
@@ -72,74 +53,113 @@ function ModuleCard({ module, index, total }) {
   );
 }
 
+/**
+ * Seven modules on one strip. On desktop the section pins and vertical
+ * scrolling drives the strip sideways; fast scrolling leans the cards.
+ * Elsewhere it is a native horizontal scroller.
+ */
 export default function ModulesSection() {
-  // Swiper reads the clock while rendering, so it only mounts on the client.
-  const mounted = useSyncExternalStore(noopSubscribe, () => true, () => false);
-  const swiperRef = useRef(null);
-  const [state, setState] = useState({ progress: 0, start: true, end: false });
+  const rootRef = useRef(null);
   const modules = PAYROLL_MODULES;
   const total = String(modules.length).padStart(2, "0");
 
-  const sync = (swiper) =>
-    setState({
-      progress: Math.min(1, Math.max(0, swiper.progress)),
-      start: swiper.isBeginning,
-      end: swiper.isEnd,
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root || prefersReducedMotion()) return undefined;
+    const unwatch = watchLive(root);
+    const mm = gsap.matchMedia();
+
+    mm.add("(min-width: 1024px)", () => {
+      const viewport = root.querySelector("[data-viewport]");
+      const track = root.querySelector("[data-track]");
+      const bar = root.querySelector("[data-bar]");
+      const count = root.querySelector("[data-index]");
+      const distance = () => Math.max(0, track.scrollWidth - viewport.clientWidth);
+      const lean = gsap.quickTo(track, "skewX", { duration: 0.5, ease: "power3.out" });
+      let settle;
+      let shown = 1;
+
+      const tween = gsap.to(track, {
+        x: () => -distance(),
+        ease: "none",
+        scrollTrigger: {
+          trigger: root,
+          start: "top top",
+          end: "bottom bottom",
+          scrub: true,
+          invalidateOnRefresh: true,
+          onUpdate: (self) => {
+            bar.style.transform = `scaleX(${Math.max(0.04, self.progress).toFixed(4)})`;
+            const current = Math.min(modules.length, Math.floor(self.progress * modules.length) + 1);
+            if (current !== shown) {
+              shown = current;
+              count.textContent = String(current).padStart(2, "0");
+            }
+            lean(gsap.utils.clamp(-5, 5, self.getVelocity() / -420));
+            settle?.kill();
+            settle = gsap.delayedCall(0.12, () => lean(0));
+          },
+        },
+      });
+
+      return () => {
+        settle?.kill();
+        tween.scrollTrigger?.kill();
+        tween.kill();
+        gsap.set(track, { clearProps: "all" });
+      };
     });
 
-  return (
-    <Section
-      id="modules"
-      eyebrow="Payroll operations"
-      title="Seven modules. One connected payroll operation."
-      lead="Each part of the payroll operation has its own workspace, connected through the same entities, pay groups and approval routes."
-      className="overflow-x-clip pt-15 md:pt-[6vw]"
-    >
-      <div data-reveal className="mt-14 md:mt-20">
-        <div data-cursor="Drag" className="cursor-grab active:cursor-grabbing">
-          {mounted ? (
-            <Swiper
-              modules={[FreeMode, Keyboard, A11y, Mousewheel]}
-              slidesPerView="auto"
-              freeMode={{ enabled: true, momentumRatio: 0.6, sticky: false }}
-              keyboard={{ enabled: true }}
-              mousewheel={{ forceToAxis: true }}
-              grabCursor
-              onSwiper={(swiper) => {
-                swiperRef.current = swiper;
-                sync(swiper);
-              }}
-              onProgress={sync}
-              onResize={sync}
-              className="!overflow-visible"
-            >
-              {modules.map((module, index) => (
-                <SwiperSlide key={module.href} className={SLIDE_WIDTH}>
-                  <ModuleCard module={module} index={index} total={total} />
-                </SwiperSlide>
-              ))}
-            </Swiper>
-          ) : (
-            <div className="flex">
-              {modules.map((module, index) => (
-                <div key={module.href} className={SLIDE_WIDTH}>
-                  <ModuleCard module={module} index={index} total={total} />
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
+    return () => {
+      unwatch();
+      mm.revert();
+    };
+  }, [modules.length]);
 
-        <div className="mt-10 flex items-center gap-6 md:gap-10">
-          <div className="slider-progress flex-1">
-            <span style={{ transform: `scaleX(${Math.max(state.progress, 0.04)})` }} />
-          </div>
-          <div className="flex gap-3">
-            <NavButton direction="prev" disabled={state.start} onClick={() => swiperRef.current?.slidePrev()} />
-            <NavButton direction="next" disabled={state.end} onClick={() => swiperRef.current?.slideNext()} />
+  return (
+    <section id="modules" className="relative overflow-x-clip pt-15 md:pt-[6vw] pin-lg:pt-0">
+      <div ref={rootRef} data-scene="lg" className="scene" style={{ "--scene-h": "360vh" }}>
+        <div className="scene-pin">
+          <div className="flex flex-col pin-lg:h-full pin-lg:pb-[4vh] pin-lg:pt-[calc(var(--header-h)+3vh)]">
+            <header className="container-wide grid items-end gap-6 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-16">
+              <div>
+                <p className="eyebrow">Payroll operations</p>
+                <h2 className="section-title mt-5">
+                  Seven modules. <span className="title-accent">One connected payroll operation.</span>
+                </h2>
+              </div>
+              <p className="section-lead mt-0 lg:max-w-none lg:pb-2">
+                Each part of the payroll operation has its own workspace,
+                connected through the same entities, pay groups and approval
+                routes.
+              </p>
+            </header>
+
+            <div
+              data-viewport
+              data-no-reveal
+              className="hide-scrollbar container-wide mt-10 flex min-h-0 flex-1 snap-x snap-mandatory overflow-x-auto pin-lg:mt-[4vh] pin-lg:snap-none pin-lg:overflow-visible"
+            >
+              <div data-track data-gpu className="flex gap-4 md:gap-5 pin-lg:h-full pin-lg:origin-left">
+                {modules.map((module, index) => (
+                  <ModuleCard key={module.href} module={module} index={index} total={total} />
+                ))}
+              </div>
+            </div>
+
+            <div className="container-wide mt-8 hidden items-center gap-8 pin-lg:mt-[3vh] pin-lg:flex">
+              <p className="mono text-[0.7rem] tracking-[0.1em] text-ink">
+                <span data-index>01</span>
+                <span className="text-muted"> / {total}</span>
+              </p>
+              <div className="slider-progress flex-1">
+                <span data-bar className="!bg-[image:var(--grad-brand)] !transition-none" style={{ transform: "scaleX(0.04)" }} />
+              </div>
+              <p className="mono text-[0.66rem] uppercase tracking-[0.16em] text-muted">Keep scrolling</p>
+            </div>
           </div>
         </div>
       </div>
-    </Section>
+    </section>
   );
 }

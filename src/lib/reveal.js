@@ -141,18 +141,37 @@ function blocks(root, ctx) {
   // CSS transitions on transform/opacity would fight the tween every frame, so pause them while revealing.
   targets.forEach((el) => gsap.set(el, { ...FROM[variantOf(el)], transition: "none" }));
 
-  ScrollTrigger.batch(targets, {
-    start: "top bottom",
-    once: true,
-    interval: 0.08,
-    onEnter: (batch) =>
-      ctx.add(() =>
-        gsap.to(batch, {
-          ...TO,
-          stagger: 0.06,
-          clearProps: "transform,clipPath,transition",
-        }),
-      ),
+  // One IntersectionObserver for every block. A ScrollTrigger per element
+  // made each scroll frame walk hundreds of triggers.
+  let queue = [];
+  let frame = 0;
+
+  const flush = () => {
+    frame = 0;
+    const batch = queue;
+    queue = [];
+    ctx.add(() =>
+      gsap.to(batch, {
+        ...TO,
+        stagger: 0.06,
+        clearProps: "transform,clipPath,transition",
+      }),
+    );
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      observer.unobserve(entry.target);
+      queue.push(entry.target);
+    });
+    if (queue.length && !frame) frame = requestAnimationFrame(flush);
+  });
+  targets.forEach((el) => observer.observe(el));
+
+  ctx.add(() => () => {
+    cancelAnimationFrame(frame);
+    observer.disconnect();
   });
 }
 
@@ -193,7 +212,7 @@ function draws(root) {
           trigger,
           start: path.getAttribute("data-draw-start") ?? "top 70%",
           end: path.getAttribute("data-draw-end") ?? "bottom 60%",
-          scrub: 0.6,
+          scrub: true,
         },
       },
     );
@@ -216,7 +235,7 @@ function grows(root) {
           trigger,
           start: el.getAttribute("data-grow-start") ?? "top 75%",
           end: el.getAttribute("data-grow-end") ?? "bottom 65%",
-          scrub: 0.6,
+          scrub: true,
         },
       },
     );

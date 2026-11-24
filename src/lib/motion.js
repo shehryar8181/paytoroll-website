@@ -37,4 +37,24 @@ export function isVisible(el) {
   return el.getClientRects().length > 0;
 }
 
+/**
+ * Marks an element with data-live="true" while it is on (or near) screen.
+ * CSS uses it to promote layers only for scenes that are actually visible;
+ * a permanently promoted layer is repainted on scroll even when far away.
+ */
+export function watchLive(el, margin = "25% 0px") {
+  const observer = new IntersectionObserver(
+    ([entry]) => {
+      if (entry.isIntersecting) el.setAttribute("data-live", "true");
+      else el.removeAttribute("data-live");
+    },
+    { rootMargin: margin },
+  );
+  observer.observe(el);
+  return () => {
+    observer.disconnect();
+    el.removeAttribute("data-live");
+  };
+}
+
 export { gsap, ScrollTrigger, SplitText };

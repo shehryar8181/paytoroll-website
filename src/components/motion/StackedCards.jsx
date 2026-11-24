@@ -44,12 +44,12 @@ export default function StackedCards({ children, top = 7, step = 1.5, className 
           className="md:sticky"
           style={{ top: `${top + index * step}rem` }}
         >
-          <div data-stack-inner className="relative origin-top will-change-transform">
+          <div data-stack-inner className="relative origin-top">
             {child}
             <div
               data-stack-shade
               aria-hidden
-              className="pointer-events-none absolute inset-0 rounded-[2rem] bg-night opacity-0 will-change-[opacity]"
+              className="pointer-events-none absolute inset-0 rounded-[2rem] bg-night opacity-0"
             />
           </div>
         </div>

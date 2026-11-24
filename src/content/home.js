@@ -5,6 +5,7 @@ export const OFFERINGS = [
     body: "Your organization subscribes to PaytoRoll and manages its own payroll operations. Organize employee information, configure payroll processes, manage approvals and coordinate reporting using your own team.",
     href: "/solutions/organizations",
     cta: "Explore customer-managed payroll",
+    summary: "Your organization subscribes to PaytoRoll and manages its own payroll operations, using your own team.",
   },
   {
     number: "02",
@@ -12,6 +13,7 @@ export const OFFERINGS = [
     body: "Put PaytoRoll’s payroll specialists in charge of processing. Our team prepares and validates payroll inputs, handles calculations, reviews outputs, coordinates statutory deliverables and manages the processing cycle. Your organization retains responsibility for payroll approval, payment authorization, funding and employer obligations.",
     href: "/solutions/managed-payroll",
     cta: "Explore managed payroll",
+    summary: "PaytoRoll’s payroll specialists manage the processing cycle. Your organization retains payroll approval, payment authorization, funding and employer obligations.",
   },
   {
     number: "03",
@@ -19,6 +21,7 @@ export const OFFERINGS = [
     body: "Give your payroll bureau a platform for managing multiple client organizations and their payroll operations. Onboard clients, configure their businesses, assign processing teams, work across client entities and coordinate approvals through connected portals. Your bureau operates the payroll service. PaytoRoll provides the platform.",
     href: "/solutions/payroll-providers",
     cta: "Explore solutions for payroll providers",
+    summary: "A platform for managing multiple client organizations and their payroll operations. Your bureau operates the payroll service. PaytoRoll provides the platform.",
   },
 ];
 

@@ -45,10 +45,11 @@ export default function MotionProvider() {
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
 
+    const setProgress = gsap.quickSetter(progressRef.current, "scaleX");
     const progress = ScrollTrigger.create({
       start: 0,
       end: "max",
-      onUpdate: (self) => gsap.set(progressRef.current, { scaleX: self.progress }),
+      onUpdate: (self) => setProgress(self.progress),
     });
 
     const refresh = () => ScrollTrigger.refresh();
@@ -234,25 +235,56 @@ export default function MotionProvider() {
     const lenis = getLenis();
     let ctx;
 
+    // Pause CSS and SMIL animations in sections that are off screen. The
+    // animated elements are collected once per section so toggling touches a
+    // handful of nodes instead of restyling the whole subtree.
+    const animated = new WeakMap();
     const sleepers = new IntersectionObserver(
       (entries) => {
-        entries.forEach((entry) => {
-          entry.target.toggleAttribute("data-offscreen", !entry.isIntersecting);
+        entries.forEach(({ target, isIntersecting }) => {
+          let set = animated.get(target);
+          if (!set) {
+            set = {
+              els: [...target.querySelectorAll('[class*="animate-"], .marquee-track')],
+              svgs: [...target.querySelectorAll("svg")].filter((svg) => svg.querySelector("animate, animateMotion")),
+            };
+            animated.set(target, set);
+          }
+          set.els.forEach((el) => {
+            el.style.animationPlayState = isIntersecting ? "" : "paused";
+          });
+          set.svgs.forEach((svg) => (isIntersecting ? svg.unpauseAnimations() : svg.pauseAnimations()));
         });
       },
       { rootMargin: "15% 0px" },
     );
-    document.querySelectorAll("#main section, footer").forEach((el) => sleepers.observe(el));
 
     if (!window.location.hash) {
       window.scrollTo(0, 0);
       lenis?.scrollTo(0, { immediate: true, force: true });
     }
 
-    const frame = requestAnimationFrame(() => {
+    // The page streams in and hydrates after this layout does. SplitText and the
+    // reveal tweens rewrite markup, so starting them early causes hydration
+    // mismatches: wait until React has claimed the last element in <main>.
+    const main = document.getElementById("main");
+    const hydrated = () => {
+      let el = main;
+      while (el?.lastElementChild) el = el.lastElementChild;
+      return !el || Object.keys(el).some((key) => key.startsWith("__reactFiber$"));
+    };
+    let frame = 0;
+    let waited = 0;
+
+    const start = () => {
+      if (!hydrated() && waited < 480) {
+        waited += 1;
+        frame = requestAnimationFrame(start);
+        return;
+      }
+      document.querySelectorAll("#main > section, footer").forEach((el) => sleepers.observe(el));
       lenis?.resize();
       if (!reduced) {
-        const main = document.getElementById("main");
         ctx = gsap.context((self) => {
           setupReveals(main, self, { heroDelay: covered ? 0.55 : 0.1 });
         });
@@ -281,7 +313,8 @@ export default function MotionProvider() {
           });
       }
       coveredRef.current = false;
-    });
+    };
+    frame = requestAnimationFrame(start);
 
     return () => {
       cancelAnimationFrame(frame);

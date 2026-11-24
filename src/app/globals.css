@@ -632,11 +632,6 @@ html.lenis body {
     animation: marquee var(--marquee-duration, 40s) linear infinite;
   }
 
-  [data-offscreen],
-  [data-offscreen] * {
-    animation-play-state: paused !important;
-  }
-
   .nav-link {
     position: relative;
     font-size: 0.88rem;
@@ -1065,5 +1060,164 @@ footer:hover .footer-wordmark {
 
   .marquee-track {
     animation: none;
+  }
+}
+
+/* ---------- Home: scroll scenes ---------- */
+
+/* A scene is a tall wrapper whose first child sticks for the whole scroll
+   distance. Without motion (or below the breakpoint) it is ordinary flow. */
+@custom-variant pin-md {
+  @media (min-width: 48rem) {
+    .motion-ok & {
+      @slot;
+    }
+  }
+}
+
+@custom-variant pin-lg {
+  @media (min-width: 64rem) {
+    .motion-ok & {
+      @slot;
+    }
+  }
+}
+
+.scene,
+.scene-pin {
+  position: relative;
+}
+
+@media (min-width: 48rem) {
+  .motion-ok .scene[data-scene="md"] {
+    height: var(--scene-h, 300vh);
+  }
+
+  .motion-ok .scene[data-scene="md"] > .scene-pin {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow: clip;
+  }
+}
+
+@media (min-width: 64rem) {
+  .motion-ok .scene[data-scene="lg"] {
+    height: var(--scene-h, 300vh);
+  }
+
+  .motion-ok .scene[data-scene="lg"] > .scene-pin {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow: clip;
+  }
+}
+
+/* Layers exist only while their scene is on screen (see watchLive). */
+[data-live="true"] > .scene-pin,
+[data-live="true"] [data-gpu],
+[data-live="true"][data-gpu] {
+  will-change: transform;
+}
+
+.hero-title {
+  margin: 0;
+  font-size: 13.4vw;
+  font-weight: 500;
+  line-height: 0.94;
+  letter-spacing: -0.06em;
+  color: var(--ink);
+}
+
+@media (min-width: 48rem) {
+  .hero-title {
+    /* Capped by height so the pinned hero always fits one screen. */
+    font-size: min(8.6vw, 15.5vh);
+  }
+}
+
+/* Tall tablets: the headline wraps and grows to fill the height. */
+@media (min-width: 48rem) and (max-width: 63.99rem) and (orientation: portrait) {
+  .hero-title {
+    font-size: min(12.5vw, 9vh);
+  }
+}
+
+/* The film's window inside the hero headline. */
+/* overflow: hidden makes the box's bottom edge its baseline, so it sits on
+   the text baseline and lines up with the cap height. */
+.hero-pill {
+  display: inline-block;
+  overflow: hidden;
+  width: 1.7em;
+  height: 0.72em;
+  border-radius: 999px;
+  vertical-align: baseline;
+  background: var(--grad-deep);
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 0.72em;
+  text-align: center;
+}
+
+.hero-pill > svg {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.hero-media {
+  opacity: 0;
+}
+
+.hero-media[data-ready] {
+  opacity: 1;
+  transition: opacity 500ms var(--ease-out) 1100ms;
+}
+
+/* Hollow display numerals and words. */
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--outline, color-mix(in srgb, var(--ink) 22%, transparent));
+}
+
+/* Rolling counter: each reel is a column of digits moved by translateY. */
+.odo {
+  display: inline-flex;
+  height: 1em;
+  overflow: clip;
+  line-height: 1;
+}
+
+.odo-reel {
+  display: flex;
+  flex-direction: column;
+  transition: transform 900ms var(--ease-out);
+  will-change: transform;
+}
+
+.odo-reel > span {
+  display: block;
+  height: 1em;
+}
+
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes drift {
+  50% {
+    transform: translate3d(1.6%, -1.1%, 0);
+  }
+}
+
+@keyframes orbit-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
   }
 }

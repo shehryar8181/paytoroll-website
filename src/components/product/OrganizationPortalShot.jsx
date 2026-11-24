@@ -10,11 +10,11 @@ const MODULES = [
 
 const BARS = [42, 64, 52, 78, 60, 88, 70];
 
-export default function OrganizationPortalShot() {
+export default function OrganizationPortalShot({ showCaption = true }) {
   return (
     <ProductFrame
       title="Organization Portal"
-      caption="Replace with authentic PaytoRoll organization workspace screenshot"
+      caption={showCaption ? "Replace with authentic PaytoRoll organization workspace screenshot" : null}
     >
       <div className="grid gap-2.5 sm:grid-cols-2">
         {MODULES.map(([item, icon, tone]) => (

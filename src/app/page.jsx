@@ -10,6 +10,7 @@ import PlatformSection from "@/components/home/PlatformSection";
 import ProblemSection from "@/components/home/ProblemSection";
 import StatsBand from "@/components/home/StatsBand";
 import TaxConfigSection from "@/components/home/TaxConfigSection";
+import RenderWindow from "@/components/motion/RenderWindow";
 
 export default function HomePage() {
   return (
@@ -17,8 +18,8 @@ export default function HomePage() {
       <HeroSection />
       <StatsBand />
       <ProblemSection />
-      <OfferingsSection />
       <PlatformSection />
+      <OfferingsSection />
       <ModulesSection />
       <PayrollCycleSection />
       <ManagedPayrollSection />
@@ -26,6 +27,7 @@ export default function HomePage() {
       <TaxConfigSection />
       <EmployeeExperienceSection />
       <ClosingCtaSection />
+      <RenderWindow />
     </>
   );
 }

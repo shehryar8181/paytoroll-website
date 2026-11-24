@@ -1,8 +1,10 @@
-import GlobalPortalShot from "@/components/product/GlobalPortalShot";
-import HeroFit from "@/components/ui/HeroFit";
+import Link from "next/link";
+import HeroScene from "@/components/home/HeroScene";
 import ButtonLink from "@/components/ui/ButtonLink";
 import Icon from "@/components/ui/Icon";
+import ImagePlaceholder from "@/components/ui/ImagePlaceholder";
 import Marquee from "@/components/ui/Marquee";
+import { OFFERINGS } from "@/content/home";
 
 const CAPABILITIES = [
   ["globe", "Global Portal"],
@@ -16,160 +18,184 @@ const CAPABILITIES = [
   ["shield", "Role-based access"],
 ];
 
-const AUDIENCES = ["Payroll providers", "In-house payroll teams", "Managed payroll"];
+const WAYS = OFFERINGS.map((item) => ({
+  number: item.number,
+  title: item.title.split(" — ")[1],
+  href: item.href,
+}));
+
+const FILM = "Hero film: the three PaytoRoll portals working together";
+
+function Headline() {
+  return (
+    <h1 className="hero-title">
+      <span className="split-line">
+        <span data-line style={{ "--i": 1 }} className="inline-block lg:whitespace-nowrap">
+          <span data-word="left" className="inline-block">
+            Payroll
+          </span>{" "}
+          {/* The film's window. Scrolling opens it to full screen. */}
+          <span data-pill aria-hidden className="hero-pill">
+            <svg viewBox="0 0 24 24" fill="currentColor" className="h-[0.24em] w-[0.24em]">
+              <path d="M8 5.5v13a1 1 0 0 0 1.52.85l10.4-6.5a1 1 0 0 0 0-1.7L9.52 4.65A1 1 0 0 0 8 5.5Z" />
+            </svg>
+          </span>{" "}
+          <span data-word="right" className="inline-block">
+            operations.
+          </span>
+        </span>
+      </span>
+      <span className="split-line md:pl-[18%]">
+        <span data-line style={{ "--i": 2 }} className="inline-block">
+          <span data-word="down" className="relative inline-block pr-[0.06em]">
+            <span className="title-accent title-accent-brand text-[1.12em]">Your way.</span>
+            <svg
+              aria-hidden
+              viewBox="0 0 300 24"
+              preserveAspectRatio="none"
+              className="absolute -bottom-[0.04em] left-[2%] h-[0.28em] w-[96%] text-secondary"
+            >
+              <path
+                d="M3 16 C 80 6, 170 6, 297 12"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="3"
+                strokeLinecap="round"
+                className="[stroke-dasharray:320] [stroke-dashoffset:320] animate-[draw-line_1.4s_1.4s_var(--ease-out)_forwards]"
+              />
+            </svg>
+          </span>
+        </span>
+      </span>
+    </h1>
+  );
+}
+
+function Ways() {
+  return (
+    <nav aria-label="Three ways to work with PaytoRoll" className="w-full md:w-[24rem]">
+      <p className="mono text-[0.62rem] uppercase tracking-[0.16em] text-muted">Three ways to work</p>
+      <ul className="mt-3">
+        {WAYS.map((way) => (
+          <li key={way.number}>
+            <Link
+              href={way.href}
+              className="group flex items-center gap-4 border-t border-line py-3.5 transition-colors duration-300 hover:border-primary/40"
+            >
+              <span className="mono text-[0.66rem] text-primary">{way.number}</span>
+              <span className="flex-1 text-[1rem] font-medium tracking-[-0.015em] text-ink">{way.title}</span>
+              <span className="grid h-8 w-8 place-items-center rounded-full border border-ink/15 text-ink transition-[background-color,border-color,color,transform] duration-500 ease-[var(--ease-out)] group-hover:translate-x-1 group-hover:border-primary group-hover:bg-primary group-hover:text-white">
+                <Icon name="arrow" className="h-3.5 w-3.5" />
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
 
 export default function HeroSection() {
   return (
-    <section
-      data-hero
-      className="relative flex min-h-svh flex-col overflow-hidden pt-[calc(var(--header-h)+1.75rem)] md:pt-[calc(var(--header-h)+2vw)]"
-    >
-      <div aria-hidden className="pointer-events-none absolute inset-0">
-        <div className="orb right-[-10%] top-[-6%] h-[46rem] w-[46rem] animate-[float-y_12s_ease-in-out_infinite] bg-primary/[0.12]" />
-        <div className="orb -left-40 bottom-0 h-[26rem] w-[26rem] animate-[float-y_14s_ease-in-out_infinite_reverse] bg-secondary/[0.08]" />
+    <section data-hero className="relative overflow-x-clip">
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[64rem] overflow-hidden">
+        <div className="orb right-[-12%] top-[-10%] h-[46rem] w-[46rem] bg-primary/[0.13]" />
+        <div className="orb -left-40 top-[26rem] h-[28rem] w-[28rem] bg-secondary/[0.1]" />
       </div>
 
-      <HeroFit className="container-wide grid items-center gap-16 py-6 md:py-[2vw] lg:grid-cols-[1.05fr_0.95fr]">
-        <div>
-          <p data-hero-item style={{ "--i": 0 }} className="eyebrow">
-            Payroll software & managed services
-          </p>
-
-          <h1 className="display-title mt-7">
-            <span className="split-line">
-              <span data-line style={{ "--i": 1 }} className="inline-block">
-                Payroll operations.
-              </span>
-            </span>
-            <span className="split-line">
-              <span data-line style={{ "--i": 2 }} className="relative inline-block pr-[0.08em]">
-                <span className="title-accent title-accent-brand text-[1.12em]">Your way.</span>
-                <svg
-                  aria-hidden
-                  viewBox="0 0 300 24"
-                  preserveAspectRatio="none"
-                  className="absolute -bottom-[0.09em] left-[2%] h-[0.36em] w-[96%] text-primary/55"
-                >
-                  <path
-                    d="M3 16 C 80 6, 170 6, 297 12"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="3"
-                    strokeLinecap="round"
-                    className="[stroke-dasharray:320] [stroke-dashoffset:320] animate-[draw-line_1.4s_1.4s_var(--ease-out)_forwards]"
-                  />
-                </svg>
-              </span>
-            </span>
-          </h1>
-
-          <p
-            data-hero-item
-            style={{ "--i": 3 }}
-            className="mt-8 max-w-2xl text-base leading-relaxed text-ink/80 md:text-[1.2rem]"
+      <HeroScene
+        media={
+          <div
+            data-media
+            aria-hidden
+            className="hero-media pointer-events-none absolute inset-0 z-20 hidden bg-grad-deep pin-md:block"
           >
-            Manage payroll with your own team, have PaytoRoll’s specialists
-            process it for you, or give your payroll bureau the tools to serve
-            its clients.
-          </p>
-          <p
-            data-hero-item
-            style={{ "--i": 4 }}
-            className="mt-4 max-w-2xl text-base leading-relaxed text-muted md:text-[1.2rem]"
-          >
-            PaytoRoll connects payroll teams, organizations and employees through
-            one structured platform for multi-entity payroll operations.
-          </p>
-
-          <div data-hero-item style={{ "--i": 5 }} className="mt-8 flex flex-wrap gap-3">
-            <ButtonLink href="/request-a-demo" className="min-h-14 text-base">
-              Request a demo
-            </ButtonLink>
-            <ButtonLink href="/platform" variant="secondary" className="min-h-14 text-base">
-              Explore the platform
-            </ButtonLink>
-          </div>
-
-          <div data-hero-item style={{ "--i": 6 }} className="mt-7">
-            <p className="text-sm text-muted">
-              For payroll providers, in-house payroll teams and organizations that
-              want a managed payroll service.
-            </p>
-            <div className="mt-3 flex flex-wrap gap-2" aria-hidden>
-              {AUDIENCES.map((audience, index) => (
-                <span
-                  key={audience}
-                  className="glass inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-sm font-bold text-ink"
-                >
-                  <span
-                    className={`h-1.5 w-1.5 rounded-full ${["bg-primary", "bg-violet", "bg-secondary"][index]
-                      }`}
-                  />
-                  {audience}
-                </span>
-              ))}
+            {/* Swap the placeholder for the <video> once the film exists. */}
+            <div data-media-inner data-gpu className="absolute inset-0">
+              <ImagePlaceholder
+                kind="video"
+                tone="dark"
+                ratio="auto"
+                spec="16:9 · loop · muted"
+                label={FILM}
+                className="h-full w-full !rounded-none !border-0"
+              />
             </div>
-          </div>
-        </div>
-
-        <div
-          data-hero-item
-          data-reveal="scale"
-          style={{ "--i": 2 }}
-          className="relative hidden lg:block lg:pl-6"
-        >
-          <div data-parallax="-30">
-            <GlobalPortalShot />
-          </div>
-
-          <div data-parallax="40" className="absolute -left-12 -top-10 hidden md:block">
-            <div className="glass w-56 animate-[float-y_6s_ease-in-out_infinite] rounded-2xl p-3.5">
-              <div className="flex items-center gap-3">
-                <span className="grid h-9 w-9 place-items-center rounded-xl bg-success/15 text-success">
-                  <Icon name="check" className="h-4 w-4" strokeWidth={2.6} />
-                </span>
-                <div>
-                  <p className="text-xs font-extrabold text-ink">Payroll results</p>
-                  <p className="mono text-[0.62rem] text-muted">Sent to approvers</p>
-                </div>
+            <div
+              data-caption
+              className="absolute inset-x-[4vw] bottom-[6vh] flex items-end justify-between gap-8 opacity-0"
+            >
+              <div>
+                <p className="mono text-[0.66rem] uppercase tracking-[0.18em] text-white/60">Three connected portals</p>
+                <p className="mt-3 text-[3.6vw] font-medium leading-none tracking-[-0.045em] text-white">
+                  One payroll <span className="title-accent !text-[#e9a3e7]">operation.</span>
+                </p>
               </div>
-              <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-ink/5">
-                <div className="h-full w-full origin-left animate-[bar-grow-x_2.4s_1.6s_var(--ease-out)_both] rounded-full bg-[image:var(--grad-brand)]" />
-              </div>
+              <p className="mono whitespace-nowrap pb-2 text-[0.66rem] uppercase tracking-[0.16em] text-white/60">
+                Global · Organization · Employee
+              </p>
             </div>
           </div>
-
-          <div data-parallax="70" className="absolute -bottom-8 right-2 hidden md:block lg:-right-6">
-            <div className="glass flex animate-[float-y_7s_ease-in-out_infinite_reverse] items-center gap-3 rounded-2xl px-4 py-3">
-              <span className="grid h-9 w-9 place-items-center rounded-xl bg-primary/10 text-primary">
-                <Icon name="globe" className="h-4 w-4" />
-              </span>
-              <div className="mono flex gap-1 text-[0.7rem] font-medium">
-                {["EN", "العربية", "ไทย"].map((lang, index) => (
-                  <span
-                    key={lang}
-                    className={`rounded-full px-2 py-1 ${index === 0 ? "bg-ink text-white" : "text-muted"}`}
-                  >
-                    {lang}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          <div data-parallax="20" className="absolute -right-3 -top-6 hidden lg:block">
-            <div className="relative h-24 w-24 animate-[spin-slow_20s_linear_infinite] rounded-full border border-dashed border-primary/30">
-              <span className="absolute -top-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rounded-full bg-primary shadow-[0_0_20px_var(--primary)]" />
-            </div>
-          </div>
-        </div>
-      </HeroFit>
-
-      <div
-        data-hero-item
-        style={{ "--i": 7 }}
-        className="relative mt-4 shrink-0 border-y border-line/80 bg-white/60 py-4 md:mt-[1.5vw]"
+        }
       >
+        <div className="container-wide relative flex flex-col pb-10 pt-[calc(var(--header-h)+2rem)] pin-md:h-full pin-md:pb-[5vh] pin-md:pt-[calc(var(--header-h)+3.5vh)]">
+          <div data-fade className="flex items-center justify-between gap-6">
+            <p data-hero-item style={{ "--i": 0 }} className="eyebrow">
+              Payroll software &amp; managed services
+            </p>
+            <p
+              data-hero-item
+              style={{ "--i": 0 }}
+              className="mono hidden items-center gap-3 text-[0.62rem] uppercase tracking-[0.18em] text-muted pin-md:flex"
+            >
+              Scroll to play
+              <span className="relative h-px w-10 overflow-hidden bg-line">
+                <span className="absolute inset-0 animate-[overlay-load_1.8s_ease-in-out_infinite] bg-primary" />
+              </span>
+            </p>
+          </div>
+
+          <div className="mt-8 pin-md:my-auto pin-md:pb-[2vh]">
+            <Headline />
+          </div>
+
+          <div
+            data-fade
+            className="mt-10 grid gap-10 md:mt-[3vw] md:grid-cols-[minmax(0,1fr)_auto] md:items-end md:gap-16 pin-md:mt-0"
+          >
+            <div data-hero-item style={{ "--i": 3 }} className="max-w-[32rem]">
+              <p className="text-[1.05rem] leading-relaxed text-ink/75 md:text-[1.1rem]">
+                PaytoRoll connects payroll teams, organizations and employees
+                through one structured platform for multi-entity payroll
+                operations.
+              </p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <ButtonLink href="/request-a-demo" className="min-h-14 text-base">
+                  Request a demo
+                </ButtonLink>
+                <ButtonLink href="/platform" variant="secondary" className="min-h-14 text-base">
+                  Explore the platform
+                </ButtonLink>
+              </div>
+            </div>
+            <div data-hero-item style={{ "--i": 4 }}>
+              <Ways />
+            </div>
+          </div>
+        </div>
+      </HeroScene>
+
+      {/* Static film for phones and reduced motion. */}
+      <div className="container-wide pin-md:hidden">
+        <div className="md:hidden">
+          <ImagePlaceholder kind="video" tone="dark" ratio="4 / 5" label={FILM} className="!border-0 bg-grad-deep" />
+        </div>
+        <div className="hidden md:block">
+          <ImagePlaceholder kind="video" tone="dark" ratio="16 / 9" label={FILM} className="!border-0 bg-grad-deep" />
+        </div>
+      </div>
+
+      <div className="relative mt-12 border-y border-line/80 bg-white/60 py-4 md:mt-[4vw] pin-md:mt-0">
         <Marquee
           items={CAPABILITIES}
           duration={45}

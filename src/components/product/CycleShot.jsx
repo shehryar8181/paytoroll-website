@@ -13,11 +13,11 @@ const STAGES = [
   "Filing",
 ];
 
-export default function CycleShot() {
+export default function CycleShot({ showCaption = true }) {
   return (
     <ProductFrame
       title="Payroll cycle · Ten stages"
-      caption="Replace with authentic PaytoRoll ten-stage cycle screenshot"
+      caption={showCaption ? "Replace with authentic PaytoRoll ten-stage cycle screenshot" : null}
     >
       <div className="relative">
         <div className="absolute left-4 right-4 top-1/2 hidden h-0.5 -translate-y-1/2 bg-line sm:block" />
