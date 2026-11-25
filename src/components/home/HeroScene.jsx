@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { syncPlayback } from "@/lib/media";
 import { gsap, prefersReducedMotion, ScrollTrigger, watchLive } from "@/lib/motion";
 
 const clamp01 = (value) => Math.min(1, Math.max(0, value));
@@ -21,9 +22,9 @@ function offsetWithin(el, ancestor) {
 }
 
 /**
- * Pinned hero. The film sits in a small window inside the headline; scrolling
- * opens that window until the film fills the screen, while the words part to
- * make room. `children` is the headline layout, `media` the film layer.
+ * Pinned hero. The film sits behind a small window inside the headline;
+ * scrolling opens that window until the film fills the screen, while the words
+ * part to make room. `children` is the headline layout, `media` the film layer.
  * Without motion (or below md) everything renders as ordinary flow.
  */
 export default function HeroScene({ children, media }) {
@@ -40,13 +41,16 @@ export default function HeroScene({ children, media }) {
       const pill = root.querySelector("[data-pill]");
       const layer = root.querySelector("[data-media]");
       const inner = root.querySelector("[data-media-inner]");
-      const caption = root.querySelector("[data-caption]");
+      const video = root.querySelector("[data-media] video");
+      const film = root.querySelector("[data-film]");
       const left = root.querySelector('[data-word="left"]');
       const right = root.querySelector('[data-word="right"]');
       const down = root.querySelector('[data-word="down"]');
       const fades = [...root.querySelectorAll("[data-fade]")];
       let geo = null;
       let last = -1;
+      let gate = "";
+      let played = false;
 
       const measure = () => {
         const at = offsetWithin(pill, pin);
@@ -89,9 +93,19 @@ export default function HeroScene({ children, media }) {
           el.style.pointerEvents = fade < 0.2 ? "none" : "";
         });
 
-        const shown = clamp01((progress - 0.76) / 0.14);
-        caption.style.opacity = shown.toFixed(3);
-        caption.style.transform = `translateY(${((1 - shown) * 24).toFixed(1)}px)`;
+        // The window starts as the dark brand pill. The film fades in as it
+        // opens, and only plays once it can actually be seen.
+        film.style.opacity = clamp01(t * 4).toFixed(3);
+        const next = t > 0.02 ? "open" : "closed";
+        if (video && next !== gate) {
+          gate = next;
+          video.dataset.gate = gate;
+          if (gate === "open" && !played && video.readyState > 0) {
+            played = true;
+            video.currentTime = 0;
+          }
+          syncPlayback(video);
+        }
       };
 
       const trigger = ScrollTrigger.create({
@@ -112,7 +126,11 @@ export default function HeroScene({ children, media }) {
       return () => {
         trigger.kill();
         layer.removeAttribute("data-ready");
-        [layer, inner, caption, left, right, down, ...fades].forEach((el) => el.removeAttribute("style"));
+        [layer, inner, film, left, right, down, ...fades].forEach((el) => el.removeAttribute("style"));
+        if (video) {
+          delete video.dataset.gate;
+          syncPlayback(video);
+        }
       };
     });
 

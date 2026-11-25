@@ -1,10 +1,13 @@
 import Link from "next/link";
+import { preconnect } from "react-dom";
 import HeroScene from "@/components/home/HeroScene";
+import FilmDialog from "@/components/media/FilmDialog";
+import FilmVideo from "@/components/media/FilmVideo";
 import ButtonLink from "@/components/ui/ButtonLink";
 import Icon from "@/components/ui/Icon";
-import ImagePlaceholder from "@/components/ui/ImagePlaceholder";
 import Marquee from "@/components/ui/Marquee";
 import { OFFERINGS } from "@/content/home";
+import { FILM, IMAGEKIT_ORIGIN } from "@/lib/media";
 
 const CAPABILITIES = [
   ["globe", "Global Portal"],
@@ -23,8 +26,6 @@ const WAYS = OFFERINGS.map((item) => ({
   title: item.title.split(" — ")[1],
   href: item.href,
 }));
-
-const FILM = "Hero film: the three PaytoRoll portals working together";
 
 function Headline() {
   return (
@@ -96,6 +97,10 @@ function Ways() {
 }
 
 export default function HeroSection() {
+  // Open the connection to the video CDN early. The film itself loads later
+  // (see FilmVideo).
+  preconnect(IMAGEKIT_ORIGIN);
+
   return (
     <section data-hero className="relative overflow-x-clip">
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[64rem] overflow-hidden">
@@ -110,30 +115,10 @@ export default function HeroSection() {
             aria-hidden
             className="hero-media pointer-events-none absolute inset-0 z-20 hidden bg-grad-deep pin-md:block"
           >
-            {/* Swap the placeholder for the <video> once the film exists. */}
             <div data-media-inner data-gpu className="absolute inset-0">
-              <ImagePlaceholder
-                kind="video"
-                tone="dark"
-                ratio="auto"
-                spec="16:9 · loop · muted"
-                label={FILM}
-                className="h-full w-full !rounded-none !border-0"
-              />
-            </div>
-            <div
-              data-caption
-              className="absolute inset-x-[4vw] bottom-[6vh] flex items-end justify-between gap-8 opacity-0"
-            >
-              <div>
-                <p className="mono text-[0.66rem] uppercase tracking-[0.18em] text-white/60">Three connected portals</p>
-                <p className="mt-3 text-[3.6vw] font-medium leading-none tracking-[-0.045em] text-white">
-                  One payroll <span className="title-accent !text-[#e9a3e7]">operation.</span>
-                </p>
+              <div data-film className="absolute inset-0 bg-page opacity-0">
+                <FilmVideo className="h-full w-full object-cover" title={FILM.label} />
               </div>
-              <p className="mono whitespace-nowrap pb-2 text-[0.66rem] uppercase tracking-[0.16em] text-white/60">
-                Global · Organization · Employee
-              </p>
             </div>
           </div>
         }
@@ -143,16 +128,9 @@ export default function HeroSection() {
             <p data-hero-item style={{ "--i": 0 }} className="eyebrow">
               Payroll software &amp; managed services
             </p>
-            <p
-              data-hero-item
-              style={{ "--i": 0 }}
-              className="mono hidden items-center gap-3 text-[0.62rem] uppercase tracking-[0.18em] text-muted pin-md:flex"
-            >
-              Scroll to play
-              <span className="relative h-px w-10 overflow-hidden bg-line">
-                <span className="absolute inset-0 animate-[overlay-load_1.8s_ease-in-out_infinite] bg-primary" />
-              </span>
-            </p>
+            <div data-hero-item style={{ "--i": 0 }}>
+              <FilmDialog className="group inline-flex items-center gap-3 rounded-full py-1 pr-1 text-sm font-medium text-ink" />
+            </div>
           </div>
 
           <div className="mt-8 pin-md:my-auto pin-md:pb-[2vh]">
@@ -187,11 +165,8 @@ export default function HeroSection() {
 
       {/* Static film for phones and reduced motion. */}
       <div className="container-wide pin-md:hidden">
-        <div className="md:hidden">
-          <ImagePlaceholder kind="video" tone="dark" ratio="4 / 5" label={FILM} className="!border-0 bg-grad-deep" />
-        </div>
-        <div className="hidden md:block">
-          <ImagePlaceholder kind="video" tone="dark" ratio="16 / 9" label={FILM} className="!border-0 bg-grad-deep" />
+        <div className="overflow-hidden rounded-[1.5rem] bg-page ring-1 ring-line" style={{ aspectRatio: "16 / 9" }}>
+          <FilmVideo className="h-full w-full object-cover" title={FILM.label} />
         </div>
       </div>
 
