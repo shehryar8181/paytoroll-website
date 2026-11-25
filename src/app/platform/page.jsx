@@ -6,6 +6,7 @@ import OperatingModelsSection from "@/components/platform/OperatingModelsSection
 import OrganizationPortalSection from "@/components/platform/OrganizationPortalSection";
 import PlatformClosingCta from "@/components/platform/PlatformClosingCta";
 import PlatformHero from "@/components/platform/PlatformHero";
+import PlatformIntroSection from "@/components/platform/PlatformIntroSection";
 
 export const metadata = {
   title: "Platform",
@@ -17,6 +18,7 @@ export default function PlatformPage() {
   return (
     <>
       <PlatformHero />
+      <PlatformIntroSection />
       <GlobalPortalSection />
       <OrganizationPortalSection />
       <EmployeeSelfServiceSection />

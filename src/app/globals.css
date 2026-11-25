@@ -1063,6 +1063,20 @@ footer:hover .footer-wordmark {
   }
 }
 
+/* ---------- Platform: one colour per workspace ---------- */
+
+.ws-tone-0 {
+  background: var(--grad-deep);
+}
+
+.ws-tone-1 {
+  background: linear-gradient(150deg, #7c1d7d 0%, #46133f 55%, #24101f 100%);
+}
+
+.ws-tone-2 {
+  background: linear-gradient(150deg, #13a39c 0%, #0e6d69 50%, #173b45 100%);
+}
+
 /* ---------- Home: scroll scenes ---------- */
 
 /* A scene is a tall wrapper whose first child sticks for the whole scroll

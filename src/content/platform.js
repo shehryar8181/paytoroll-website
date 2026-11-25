@@ -1,3 +1,28 @@
+// The three workspaces, in the order the platform page presents them.
+export const WORKSPACES = [
+  {
+    id: "global-portal",
+    number: "01",
+    name: "Global Portal",
+    audience: "For payroll providers",
+    image: "Global Portal: client organizations, entities and Connect",
+  },
+  {
+    id: "organization-portal",
+    number: "02",
+    name: "Organization Portal",
+    audience: "For HR, payroll and finance teams",
+    image: "Organization Portal: people, pay and payroll workspace",
+  },
+  {
+    id: "employee-self-service",
+    number: "03",
+    name: "Employee Self-Service",
+    audience: "For employees",
+    image: "Employee Self-Service: home screen on a phone",
+  },
+];
+
 export const GLOBAL_CAPABILITIES = [
   {
     title: "Manage clients and legal entities",

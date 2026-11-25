@@ -1,10 +1,9 @@
-import EmployeeShot from "@/components/product/EmployeeShot";
 import ButtonLink from "@/components/ui/ButtonLink";
-import Icon from "@/components/ui/Icon";
-import Section from "@/components/ui/Section";
-import { ESS_MODULES } from "@/content/platform";
+import Photo from "@/components/ui/Photo";
+import { ESS_MODULES, WORKSPACES } from "@/content/platform";
+import { PLATFORM_IMAGES } from "@/content/platform-images";
 
-const MODULE_ICONS = ["layers", "user", "card", "calendar", "clock", "coins", "chart", "file", "flow", "settings"];
+const WORKSPACE = WORKSPACES[2];
 
 const LANGUAGES = [
   ["EN", "English", "ltr"],
@@ -12,58 +11,83 @@ const LANGUAGES = [
   ["TH", "ไทย", "ltr"],
 ];
 
-export default function EmployeeSelfServiceSection() {
+function ModuleColumn({ items, offset, align }) {
+  const right = align === "right";
   return (
-    <Section
-      id="employee-self-service"
-      tone="tint"
-      wide
-      eyebrow="The employee experience"
-      title="Give employees a dedicated place for their work and payroll information."
-      lead="Employees interact with payroll differently from the teams who process it. Employee Self-Service brings employee information, payroll documents, workplace requests and everyday services into one dedicated experience."
-    >
-      <div className="mt-14 grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14">
-        <div className="space-y-6 lg:sticky lg:top-28 lg:self-start">
-          <EmployeeShot />
-          <div className="surface p-6">
-            <div aria-hidden className="flex flex-wrap gap-2">
-              {LANGUAGES.map(([code, name, dir]) => (
-                <span
-                  key={code}
-                  dir={dir}
-                  className="inline-flex items-center gap-2 rounded-full border border-line bg-page px-3 py-1.5 text-sm font-extrabold text-ink transition-colors duration-300 hover:border-primary/40 hover:bg-primary/5"
-                >
-                  <span className="mono rounded-full bg-primary/10 px-1.5 py-0.5 text-[0.6rem] font-semibold text-primary">
-                    {code}
-                  </span>
-                  {name}
-                </span>
-              ))}
-            </div>
-            <p className="mt-4 text-[0.95rem] font-semibold leading-relaxed text-ink">
-              Available interface languages: English, Arabic and Thai, with Arabic
-              presented in a right-to-left layout.
-            </p>
-            <ButtonLink href="/for-employees" variant="ghost" className="mt-5">
-              Explore the employee experience →
-            </ButtonLink>
-          </div>
+    <ol className={`grid content-center gap-7 ${right ? "lg:text-right" : ""}`}>
+      {items.map((item, index) => (
+        <li key={item.title}>
+          <p className={`flex items-baseline gap-3 ${right ? "lg:flex-row-reverse" : ""}`}>
+            <span className="mono text-[0.62rem] text-secondary-dark">{String(offset + index + 1).padStart(2, "0")}</span>
+            <span className="text-[1.3rem] font-medium tracking-[-0.03em] text-ink">{item.title}</span>
+          </p>
+          <p className="mt-1.5 text-[0.9rem] leading-relaxed text-muted">{item.body}</p>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+export default function EmployeeSelfServiceSection() {
+  const left = ESS_MODULES.slice(0, 5);
+  const right = ESS_MODULES.slice(5);
+
+  return (
+    <section id={WORKSPACE.id} className="relative scroll-mt-28 overflow-clip py-20 md:py-[7vw]">
+      <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 h-[50rem] w-[50rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(30,192,185,0.14),transparent)]" />
+
+      <div className="container-wide relative">
+        <div className="mx-auto max-w-3xl text-center">
+          <p className="eyebrow justify-center">
+            {WORKSPACE.name} · {WORKSPACE.audience}
+          </p>
+          <h2 className="section-title mt-5">
+            A dedicated place for employees’{" "}
+            <span className="title-accent title-accent-brand">work and payroll information.</span>
+          </h2>
+          <p className="section-lead mx-auto">
+            Employee information, payroll documents, workplace requests and
+            everyday services in one dedicated experience.
+          </p>
         </div>
 
-        <div data-stagger className="grid gap-3 sm:grid-cols-2">
-          {ESS_MODULES.map((item, index) => (
-            <article key={item.title} className="surface group p-5 md:p-6">
-              <div className="flex items-center gap-3">
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[linear-gradient(135deg,var(--primary-soft),var(--secondary-soft))] text-primary transition-all duration-500 ease-[var(--ease-spring)] group-hover:-rotate-6 group-hover:scale-110 group-hover:bg-primary group-hover:text-white">
-                  <Icon name={MODULE_ICONS[index]} className="h-[1.1rem] w-[1.1rem]" />
-                </span>
-                <h3 className="text-base font-extrabold text-ink">{item.title}</h3>
+        <div className="mt-14 grid gap-12 md:mt-[5vw] lg:grid-cols-[1fr_auto_1fr] lg:gap-[4vw]">
+          <ModuleColumn items={left} offset={0} align="right" />
+
+          <div className="relative mx-auto w-[min(20rem,80%)] lg:w-[22vw]">
+            <div className="ws-tone-2 overflow-hidden rounded-[2.6rem] p-2.5 shadow-[var(--shadow-lg)]">
+              <div className="overflow-hidden rounded-[2.1rem]">
+                <Photo id={PLATFORM_IMAGES.employee.id} alt={PLATFORM_IMAGES.employee.alt} ratio="9 / 16" sizes="(min-width: 1024px) 22vw, 80vw" position="60% center" />
               </div>
-              <p className="mt-3 text-[0.93rem] leading-relaxed text-muted">{item.body}</p>
-            </article>
-          ))}
+            </div>
+            <div className="absolute -left-6 bottom-10 hidden w-24 overflow-hidden rounded-full ring-[6px] ring-page sm:block">
+              <Photo id={PLATFORM_IMAGES.employeePortrait.id} alt={PLATFORM_IMAGES.employeePortrait.alt} ratio="1 / 1" sizes="96px" />
+            </div>
+            <div className="glass absolute -right-8 top-16 hidden rounded-2xl px-4 py-3 sm:block">
+              <p className="mono text-[0.55rem] uppercase tracking-[0.16em] text-muted">Languages</p>
+              <p className="mt-1 flex gap-2 text-sm font-medium text-ink">
+                {LANGUAGES.map(([code, name, dir]) => (
+                  <span key={code} dir={dir}>
+                    {name}
+                  </span>
+                ))}
+              </p>
+            </div>
+          </div>
+
+          <ModuleColumn items={right} offset={5} align="left" />
+        </div>
+
+        <div className="mt-14 flex flex-col items-center gap-3 text-center md:mt-[4vw]">
+          <p className="text-[0.95rem] text-muted">
+            Available interface languages: English, Arabic and Thai, with Arabic
+            presented in a right-to-left layout.
+          </p>
+          <ButtonLink href="/for-employees" variant="ghost">
+            Explore the employee experience
+          </ButtonLink>
         </div>
       </div>
-    </Section>
+    </section>
   );
 }

@@ -1,97 +1,100 @@
-import InView from "@/components/motion/InView";
 import ButtonLink from "@/components/ui/ButtonLink";
 import Icon from "@/components/ui/Icon";
-import Section from "@/components/ui/Section";
-import { GLOBAL_CAPABILITIES, GLOBAL_SETTINGS } from "@/content/platform";
+import Marquee from "@/components/ui/Marquee";
+import Photo from "@/components/ui/Photo";
+import { GLOBAL_CAPABILITIES, GLOBAL_SETTINGS, WORKSPACES } from "@/content/platform";
+import { PLATFORM_IMAGES } from "@/content/platform-images";
 
-const CAPABILITY_ICONS = ["building", "users", "globe"];
-const SETTING_ICONS = ["coins", "calendar", "file", "chart", "lock"];
+const WORKSPACE = WORKSPACES[0];
+
+// Callouts pinned over the photo, like annotations on a product shot.
+const CALLOUTS = [
+  ["building", "Client organizations", "left-[6%] top-[12%]"],
+  ["layers", "Legal entities", "right-[8%] top-[22%]"],
+  ["users", "Users & permissions", "left-[14%] bottom-[16%]"],
+  ["globe", "Tax-regime structures", "right-[12%] bottom-[10%]"],
+];
 
 export default function GlobalPortalSection() {
   return (
-    <Section
-      id="global-portal"
-      tone="white"
-      wide
-      eyebrow="For payroll providers"
-      title="Manage clients, entities and provider operations from one place."
-      lead="The Global Portal is the provider’s central workspace for managing client organizations, legal entities, provider users and shared payroll configuration."
-      aside={
-        <p className="border-l-2 border-secondary pl-5 text-base leading-relaxed text-muted">
-          Instead of treating every client as a separate operation, provider teams
-          can manage their client relationships and organization access within one
-          connected environment.
-        </p>
-      }
-    >
-      <div className="mt-14 grid gap-5 lg:grid-cols-[1.1fr_0.9fr]">
-        <div className="grid gap-4">
-          {GLOBAL_CAPABILITIES.map((item, index) => (
-            <article
-              key={item.title}
-              className="surface group grid gap-5 !bg-page p-6 sm:grid-cols-[auto_1fr] md:p-7"
-            >
-              <span className="grid h-12 w-12 place-items-center rounded-2xl bg-[linear-gradient(135deg,var(--primary-soft),var(--secondary-soft))] text-primary transition-all duration-500 ease-[var(--ease-spring)] group-hover:-rotate-6 group-hover:scale-110 group-hover:bg-primary group-hover:text-white">
-                <Icon name={CAPABILITY_ICONS[index]} />
-              </span>
-              <div>
-                <div className="flex items-baseline justify-between gap-4">
-                  <h3 className="text-lg font-extrabold text-ink">{item.title}</h3>
-                  <span className="mono text-xs text-muted/60 transition-colors group-hover:text-primary">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                </div>
-                <p className="mt-2.5 text-[0.95rem] leading-relaxed text-muted">{item.body}</p>
-              </div>
-            </article>
-          ))}
+    <section id={WORKSPACE.id} className="sheet relative scroll-mt-28 overflow-clip bg-white">
+      <div className="container-wide relative pt-20 md:pt-[7vw]">
+        <div className="grid items-end gap-8 lg:grid-cols-[auto_minmax(0,1fr)_minmax(0,0.8fr)] lg:gap-[3vw]">
+          <span
+            aria-hidden
+            className="text-outline select-none text-[7rem] font-medium leading-[0.78] tracking-[-0.07em] [--outline:color-mix(in_srgb,var(--primary)_40%,transparent)] md:text-[12vw]"
+          >
+            {WORKSPACE.number}
+          </span>
+          <div>
+            <p className="eyebrow">
+              {WORKSPACE.name} · {WORKSPACE.audience}
+            </p>
+            <h2 className="section-title mt-5">
+              Manage clients, entities and provider operations{" "}
+              <span className="title-accent">from one place.</span>
+            </h2>
+          </div>
+          <p className="section-lead mt-0 lg:pb-2">
+            The Global Portal is the provider’s central workspace for managing
+            client organizations, legal entities, provider users and shared
+            payroll configuration.
+          </p>
         </div>
 
-        <InView
-          threshold={0.3}
-          className="surface relative overflow-hidden p-2 lg:sticky lg:top-28 lg:self-start"
-        >
-          <div aria-hidden className="orb -right-16 -top-16 h-56 w-56 bg-secondary/20" />
-          <div className="relative px-5 pb-4 pt-5">
-            <p className="mono text-[0.62rem] uppercase tracking-[0.14em] text-secondary-dark">
-              Global settings
-            </p>
-            <h3 className="mt-2 text-xl font-extrabold text-ink">
-              Maintain shared operational settings
-            </h3>
-            <p className="mt-2 text-[0.95rem] leading-relaxed text-muted">
-              Manage shared information and configuration used across organizations:
-            </p>
-          </div>
-          <ul className="relative grid gap-1.5 rounded-[1.1rem] bg-page p-2.5">
-            {GLOBAL_SETTINGS.map((setting, index) => (
-              <li
-                key={setting}
-                className="group flex items-center gap-3 rounded-xl bg-white px-3 py-3 shadow-[var(--shadow-sm)] transition-transform duration-300 hover:translate-x-1"
-              >
-                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-secondary/12 text-secondary-dark transition-colors group-hover:bg-secondary group-hover:text-white">
-                  <Icon name={SETTING_ICONS[index]} className="h-4 w-4" />
-                </span>
-                <span className="flex-1 text-sm font-bold leading-snug text-ink">{setting}</span>
-                <span
-                  aria-hidden
-                  className="relative h-5 w-9 shrink-0 rounded-full bg-line transition-colors duration-500 group-data-[inview=true]/inview:bg-secondary"
-                  style={{ transitionDelay: `${300 + index * 120}ms` }}
-                >
-                  <span
-                    className="absolute left-0.5 top-0.5 h-4 w-4 rounded-full bg-white shadow transition-transform duration-500 ease-[var(--ease-spring)] group-data-[inview=true]/inview:translate-x-4"
-                    style={{ transitionDelay: `${300 + index * 120}ms` }}
-                  />
-                </span>
-              </li>
-            ))}
-          </ul>
-        </InView>
+        <figure className="relative m-0 mt-12 overflow-hidden rounded-[2rem] md:mt-[4vw]">
+          <Photo id={PLATFORM_IMAGES.global.id} alt={PLATFORM_IMAGES.global.alt} ratio="16 / 8" sizes="90vw" />
+          <div className="absolute inset-0 bg-[radial-gradient(80%_80%_at_50%_50%,transparent_40%,rgba(36,16,31,0.35))]" />
+          {CALLOUTS.map(([icon, label, position]) => (
+            <span
+              key={label}
+              className={`glass absolute hidden items-center gap-2.5 rounded-full py-1.5 pl-1.5 pr-4 text-[0.85rem] font-medium text-ink md:inline-flex ${position}`}
+            >
+              <span className="grid h-8 w-8 place-items-center rounded-full bg-primary text-white">
+                <Icon name={icon} className="h-3.5 w-3.5" />
+              </span>
+              {label}
+            </span>
+          ))}
+        </figure>
+
+        <ol className="mt-14 grid gap-10 md:mt-[4.5vw] md:grid-cols-3 md:gap-[3vw]">
+          {GLOBAL_CAPABILITIES.map((item, index) => (
+            <li key={item.title}>
+              <span className="title-accent title-accent-brand text-[2.6rem] leading-none">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <h3 className="mt-4 border-t border-line pt-5 text-[1.35rem] font-medium leading-[1.15] tracking-[-0.03em] text-ink">
+                {item.title}
+              </h3>
+              <p className="mt-3 text-[0.96rem] leading-relaxed text-muted">{item.body}</p>
+            </li>
+          ))}
+        </ol>
+
+        <div className="mt-12 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between md:mt-[4vw]">
+          <p className="mono text-[0.66rem] uppercase tracking-[0.16em] text-muted">
+            Global settings · Shared across organizations
+          </p>
+          <ButtonLink href="/solutions/payroll-providers" variant="ghost">
+            Explore solutions for payroll providers
+          </ButtonLink>
+        </div>
       </div>
 
-      <ButtonLink href="/solutions/payroll-providers" variant="ghost" className="mt-10">
-        Explore solutions for payroll providers →
-      </ButtonLink>
-    </Section>
+      <div className="mt-6 border-t border-line py-6">
+        <Marquee
+          items={GLOBAL_SETTINGS.map((setting) => setting.replace(/\.$/, ""))}
+          duration={40}
+          gap="3rem"
+          renderItem={(setting, index) => (
+            <span className="flex items-center gap-12 whitespace-nowrap text-[1.5rem] tracking-[-0.03em] text-ink/80 md:text-[2.2vw]">
+              <span className={index % 2 ? "title-accent" : "font-medium"}>{setting}</span>
+              <span className="text-[0.5em] text-primary">✦</span>
+            </span>
+          )}
+        />
+      </div>
+    </section>
   );
 }

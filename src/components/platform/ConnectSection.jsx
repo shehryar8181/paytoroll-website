@@ -1,87 +1,64 @@
-import GlobalPortalShot from "@/components/product/GlobalPortalShot";
 import Icon from "@/components/ui/Icon";
-import Section from "@/components/ui/Section";
-import StepList from "@/components/ui/StepList";
+import Photo from "@/components/ui/Photo";
 import { CONNECT_STEPS } from "@/content/platform";
-
-function Bridge() {
-  return (
-    <div
-      aria-hidden
-      data-reveal="clip"
-      className="card-soft relative mt-14 grid items-center gap-4 overflow-hidden p-5 sm:grid-cols-[auto_1fr_auto] md:p-6"
-    >
-      <div className="bg-dots absolute inset-0 opacity-50" />
-      <div className="relative flex items-center gap-3 rounded-2xl bg-ink px-4 py-3 text-white shadow-[var(--shadow-md)]">
-        <span className="grid h-9 w-9 place-items-center rounded-xl bg-primary">
-          <Icon name="globe" className="h-4 w-4" />
-        </span>
-        <div>
-          <p className="mono text-[0.58rem] uppercase tracking-[0.14em] text-white/55">Provider</p>
-          <p className="text-sm font-extrabold">Global Portal</p>
-        </div>
-      </div>
-
-      <div className="relative hidden h-12 items-center sm:flex">
-        <div className="relative h-0.5 w-full overflow-hidden rounded-full bg-line">
-          <span className="absolute inset-0 -translate-x-full animate-[shimmer_2.6s_ease-in-out_infinite] bg-gradient-to-r from-transparent via-primary to-transparent" />
-        </div>
-        <span className="absolute left-1/2 top-1/2 inline-flex -translate-x-1/2 -translate-y-1/2 items-center gap-2 rounded-full border border-primary/25 bg-white px-3.5 py-1.5 text-xs font-extrabold text-primary shadow-[var(--shadow-sm)]">
-          <Icon name="link" className="h-3.5 w-3.5" />
-          Connect
-          <Icon name="arrow" className="h-3 w-3" strokeWidth={2.4} />
-        </span>
-      </div>
-
-      <div className="relative flex items-center gap-3 rounded-2xl border border-line bg-white px-4 py-3 shadow-[var(--shadow-md)]">
-        <span className="grid h-9 w-9 place-items-center rounded-xl bg-secondary/15 text-secondary-dark">
-          <Icon name="building" className="h-4 w-4" />
-        </span>
-        <div>
-          <p className="mono text-[0.58rem] uppercase tracking-[0.14em] text-muted">Client business</p>
-          <p className="text-sm font-extrabold text-ink">Organization Portal</p>
-        </div>
-        <span className="ml-2 h-2 w-2 animate-pulse rounded-full bg-success" />
-      </div>
-    </div>
-  );
-}
+import { PLATFORM_IMAGES } from "@/content/platform-images";
 
 export default function ConnectSection() {
   return (
-    <Section
-      id="connect"
-      wide
-      eyebrow="Connected provider operations"
-      title="Move between client organizations without losing your provider workspace."
-      lead="Payroll providers often manage several client organizations and legal entities. Their teams need to work within a client’s organization while retaining access to their broader provider operations."
-      aside={
-        <p className="border-l-2 border-primary pl-5 text-base font-semibold leading-relaxed text-ink">
-          PaytoRoll’s Connect experience bridges the Global Portal and Organization
-          Portal.
-        </p>
-      }
-    >
-      <Bridge />
-
-      <div className="mt-6 grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
-        <StepList steps={CONNECT_STEPS} className="!mt-6" />
-        <div className="space-y-5 lg:sticky lg:top-28 lg:mt-6 lg:self-start">
-          <GlobalPortalShot showCaption={false} />
-          <div className="surface flex gap-4 p-6">
-            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-[image:var(--grad-brand)] text-white">
-              <Icon name="flow" className="h-5 w-5" />
+    <section id="connect" className="sheet relative scroll-mt-28 overflow-clip bg-white">
+      <div className="container-wide grid gap-14 py-20 md:py-[7vw] lg:grid-cols-[1.05fr_0.95fr] lg:gap-[5vw]">
+        <div className="relative lg:order-2">
+          <div className="overflow-hidden rounded-[2rem]">
+            <Photo id={PLATFORM_IMAGES.connect.id} alt={PLATFORM_IMAGES.connect.alt} ratio="4 / 5" sizes="(min-width: 1024px) 42vw, 90vw" />
+          </div>
+          <div className="glass absolute -left-4 bottom-10 flex items-center gap-3 rounded-full py-2 pl-2 pr-5 md:-left-10">
+            <span className="grid h-10 w-10 place-items-center rounded-full bg-ink text-white">
+              <Icon name="globe" className="h-4 w-4" />
             </span>
-            <div>
-              <h3 className="text-lg font-extrabold text-ink">One connected workflow</h3>
-              <p className="mt-2 text-[0.95rem] leading-relaxed text-muted">
-                Provider operations remain centralized, while the actual work takes
-                place in the relevant organization context.
-              </p>
-            </div>
+            <span className="text-sm font-medium text-ink">Global Portal</span>
+            <span className="grid h-8 w-8 place-items-center rounded-full bg-[image:var(--grad-brand)] text-white">
+              <Icon name="link" className="h-3.5 w-3.5" />
+            </span>
+            <span className="text-sm font-medium text-ink">Organization Portal</span>
           </div>
         </div>
+
+        <div className="lg:order-1">
+          <p className="eyebrow">Connect · Provider operations</p>
+          <h2 className="section-title mt-5">
+            Move between client organizations{" "}
+            <span className="title-accent">without losing your provider workspace.</span>
+          </h2>
+          <p className="section-lead">
+            Payroll providers often manage several client organizations and
+            legal entities. PaytoRoll’s Connect experience bridges the Global
+            Portal and the Organization Portal.
+          </p>
+
+          {/* A path, not a grid: one line threading the five steps. */}
+          <ol className="relative mt-12">
+            <span aria-hidden className="absolute bottom-6 left-[1.1rem] top-6 w-px bg-line" />
+            {CONNECT_STEPS.map((step, index) => {
+              const last = index === CONNECT_STEPS.length - 1;
+              return (
+                <li key={step.number} className="relative grid grid-cols-[2.25rem_1fr] gap-5 pb-8 last:pb-0">
+                  <span
+                    className={`mono relative grid h-9 w-9 place-items-center rounded-full text-[0.66rem] ring-[5px] ring-white ${
+                      last ? "bg-[image:var(--grad-brand)] text-white" : index === 0 ? "bg-ink text-white" : "bg-page text-ink"
+                    }`}
+                  >
+                    {step.number}
+                  </span>
+                  <div className="pt-1.5">
+                    <h3 className="text-[1.15rem] font-medium tracking-[-0.02em] text-ink">{step.title}</h3>
+                    <p className="mt-1.5 text-[0.93rem] leading-relaxed text-muted">{step.body}</p>
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
       </div>
-    </Section>
+    </section>
   );
 }
